@@ -38,12 +38,14 @@ export function Navbar({
           >
             {viewMode === "cliente" ? "Orçamento" : "Triagem"}
           </a>
-          <a
-            href="#integracao"
-            className="transition-colors duration-150 hover:text-tinta"
-          >
-            Obras integradas
-          </a>
+          {viewMode === "equipe" && (
+            <a
+              href="#sinergia"
+              className="transition-colors duration-150 hover:text-tinta"
+            >
+              Sinergia
+            </a>
+          )}
         </nav>
 
         <div className="flex items-center gap-3">

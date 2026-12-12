@@ -322,88 +322,97 @@ export const DEMO_PRESETS: DemoPreset[] = [
 export interface SynergyCase {
   id: string;
   title: string;
-  context: string;
-  practicalGain: string;
+  captureInPractice: string;
+  commercialResult: string;
   steps: {
-    phase: string;
+    stage: string;
     company: string;
-    work: string;
+    detail: string;
   }[];
 }
 
 export const SYNERGY_CASES: SynergyCase[] = [
   {
     id: "solar-para-eletroposto",
-    title: "Quem instala energia solar já prepara a vaga do carro elétrico",
-    context:
-      "O cliente chama a m&a solutions ou a RJ Soluções para baixar a fatura da Energisa em casa ou na empresa.",
-    practicalGain:
-      "Evita quebrar parede duas vezes e faz o cliente aproveitar a própria geração solar para carregar o carro.",
+    title: "De Energia Solar para Mobilidade Elétrica",
+    captureInPractice:
+      "Na mesma visita técnica do dimensionamento solar, o engenheiro já confere o quadro geral e entrega o estudo de viabilidade com pré-disposição para carregador veicular abastecido pela própria usina.",
+    commercialResult:
+      "Aumenta o ticket médio da obra sem custo extra de aquisição e traz o cliente para a base da TCharge.",
     steps: [
       {
-        phase: "1. Entrada",
+        stage: "Etapa 1 · Entrada",
         company: "m&a solutions",
-        work: "Dimensiona o sistema solar pela conta de luz e organiza o financiamento (Banco BV até 72x).",
+        detail:
+          "Dimensionamento solar pela fatura da Energisa e financiamento pelo Banco BV.",
       },
       {
-        phase: "2. Quadro elétrico",
+        stage: "Etapa 2 · Engenharia",
         company: "RJ Soluções",
-        work: "Confere a capacidade do disjuntor geral e já deixa o circuito reservado para recarga.",
+        detail:
+          "Verificação da capacidade do quadro de carga e reserva de circuito dedicado.",
       },
       {
-        phase: "3. Carregador",
+        stage: "Etapa 3 · Expansão",
         company: "Eletroposto Padrão + TCharge",
-        work: "Instala o carregador homologado na vaga com a mesma equipe técnica que já conhece o imóvel.",
+        detail:
+          "Instalação do carregador veicular com equipamento homologado na mesma estrutura.",
       },
     ],
   },
   {
-    id: "obra-para-infra-ti",
-    title: "Obra elétrica comercial já sai com rede de dados e câmeras",
-    context:
-      "Uma clínica, loja ou galpão contrata a RJ Soluções para reforma elétrica, subestação ou automação.",
-    practicalGain:
-      "O dono do imóvel fecha elétrica, rede e segurança com um único responsável e evita atraso entre equipes diferentes na obra.",
+    id: "adequacao-para-infra",
+    title: "De Adequação Elétrica para Infraestrutura Completa",
+    captureInPractice:
+      "Com a obra elétrica e as eletrocalhas abertas, a equipe já orça a passagem simultânea de cabeamento estruturado, câmeras de segurança, controle de acesso e ponto de recarga.",
+    commercialResult:
+      "Retém dentro do grupo a receita de TI, CFTV e mobilidade que normalmente iria para terceiros, com o cliente resolvendo tudo com um único responsável.",
     steps: [
       {
-        phase: "1. Energia",
+        stage: "Etapa 1 · Entrada",
         company: "RJ Soluções",
-        work: "Executa o projeto elétrico, adequa a subestação e organiza os quadros de distribuição.",
+        detail:
+          "Projeto elétrico, aumento de carga, reforma de quadros ou subestação.",
       },
       {
-        phase: "2. Rede e CFTV",
+        stage: "Etapa 2 · Infraestrutura",
         company: "m&a solutions",
-        work: "Aproveita a infraestrutura aberta para passar cabeamento estruturado, rack, Wi-Fi e câmeras.",
+        detail:
+          "Redes estruturadas, Wi-Fi corporativo, CFTV e controle de acesso na mesma obra.",
       },
       {
-        phase: "3. Pós-obra",
-        company: "Equipe própria",
-        work: "Mantém a manutenção elétrica e de segurança no mesmo contato técnico.",
+        stage: "Etapa 3 · Expansão",
+        company: "Eletroposto Padrão",
+        detail:
+          "Instalação ou pré-disposição de ponto de recarga veicular no estacionamento.",
       },
     ],
   },
   {
-    id: "franquia-para-engenharia",
-    title: "Ponto comercial TCharge entregue pronto para operar no app",
-    context:
-      "Um empresário ou investidor decide instalar um eletroposto TCharge no estacionamento do negócio.",
-    practicalGain:
-      "Reduz o tempo entre comprar o equipamento e começar a faturar recargas no App Tcharge+.",
+    id: "franquia-chave-na-mao",
+    title: "De Franquia TCharge para Entrega Chave na Mão",
+    captureInPractice:
+      "Assim que o investidor ou estabelecimento escolhe o equipamento TCharge, o próprio grupo assume o projeto elétrico, a homologação e a segurança eletrônica da baia.",
+    commercialResult:
+      "Reduz o prazo até o ponto começar a operar no App Tcharge+ e captura a receita da obra elétrica e do monitoramento no mesmo contrato.",
     steps: [
       {
-        phase: "1. Equipamento",
+        stage: "Etapa 1 · Entrada",
         company: "TCharge",
-        work: "Define o modelo do carregador e ativa o ponto no aplicativo Tcharge+.",
+        detail:
+          "Definição do modelo de carregador e ativação do ponto comercial no App Tcharge+.",
       },
       {
-        phase: "2. Obra técnica",
-        company: "RJ Soluções + Eletroposto Padrão",
-        work: "Faz o estudo de carga, adequa a entrada de energia, monta o eletroposto e emite a ART.",
+        stage: "Etapa 2 · Engenharia",
+        company: "RJ Soluções",
+        detail:
+          "Projeto elétrico, estudo de carga, adequação de entrada e homologação junto à concessionária.",
       },
       {
-        phase: "3. Monitoramento",
+        stage: "Etapa 3 · Operação segura",
         company: "m&a solutions",
-        work: "Garante internet estável no carregador, câmera na baia e opção de placas solares para reduzir o custo do kWh.",
+        detail:
+          "Rede dedicada para conectividade do carregador, câmeras CFTV e controle de acesso na área.",
       },
     ],
   },

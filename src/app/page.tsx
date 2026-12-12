@@ -62,7 +62,7 @@ export default function Home() {
           selectedTrack={selectedTrack}
           onChangeTrack={setSelectedTrack}
         />
-        <SynergySection />
+        {viewMode === "equipe" && <SynergySection />}
       </main>
       <Footer viewMode={viewMode} />
     </div>
