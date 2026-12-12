@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+:root {
+  --navy-deep: #0B1B2B;
+  --navy-elevated: #12263A;
+  --graphite: #243447;
+  --slate-muted: #526273;
+  --surface-clean: #F7F9FB;
+  --surface-pure: #FFFFFF;
+  --border-subtle: #DCE3EB;
+  --amber-volt: #D98218;
+  --energy-green: #0E9F6E;
+}
+
+@theme inline {
+  --color-background: var(--surface-clean);
+  --color-foreground: var(--navy-deep);
+  --font-sans: var(--font-sans);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono);
+}
+
+body {
+  background: var(--surface-clean);
+  color: var(--navy-deep);
+}
+
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+.bg-engineering-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+.bg-light-grid {
+  background-image:
+    linear-gradient(to right, rgba(11, 27, 43, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 27, 43, 0.035) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
