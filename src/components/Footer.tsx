@@ -1,4 +1,4 @@
-import { Zap, ExternalLink } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { ViewMode } from "@/components/Navbar";
 
 interface FooterProps {
@@ -7,72 +7,65 @@ interface FooterProps {
 
 export function Footer({ viewMode }: FooterProps) {
   return (
-    <footer className="bg-[#0B1B2B] py-12 text-slate-300">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-8 border-b border-white/10 pb-8 md:flex-row md:items-center">
-          <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-[#D98218]">
-              <Zap className="h-4.5 w-4.5" />
-            </div>
-            <div>
-              <p className="font-display text-sm font-bold text-white">
-                Ecossistema Eng. Rogério Batista
-              </p>
-              <p className="text-xs text-slate-400">
-                Aracaju/SE · Atuação em SE, BA, AL, PE, PB e Brasil
-              </p>
-            </div>
+    <footer className="bg-escuro py-12 text-tinta-inversa">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-6 border-b border-linha-inversa pb-8 md:flex-row md:items-end">
+          <div>
+            <p className="font-display text-lg font-bold text-tinta-inversa">
+              Eng. Rogério Batista<span className="text-marca-clara">.</span>
+            </p>
+            <p className="mt-1 text-sm text-tinta-inversa-2">
+              Aracaju/SE · Atuação em SE, BA, AL, PE, PB e projetos no Brasil
+            </p>
           </div>
 
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs">
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-tinta-inversa-2">
             <a
               href="https://linktr.ee/rjsolucoes_"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 hover:text-white"
+              className="inline-flex items-center gap-1 transition-colors duration-150 hover:text-tinta-inversa"
             >
               RJ Soluções
-              <ExternalLink className="h-3 w-3" />
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
             <a
               href="https://www.measolutions.com.br/"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 hover:text-white"
+              className="inline-flex items-center gap-1 transition-colors duration-150 hover:text-tinta-inversa"
             >
               m&amp;a solutions
-              <ExternalLink className="h-3 w-3" />
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
             <a
               href="https://tcharge.com.br/links/"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 hover:text-white"
+              className="inline-flex items-center gap-1 transition-colors duration-150 hover:text-tinta-inversa"
             >
               TCharge
-              <ExternalLink className="h-3 w-3" />
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
             <a
               href="https://unifuturo.edu.br/curso-extensao-programa-de-montadores-e-carregadores-veiculares-eletricos"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 hover:text-white"
+              className="inline-flex items-center gap-1 transition-colors duration-150 hover:text-tinta-inversa"
             >
-              Eletroposto Padrão / Extensão
-              <ExternalLink className="h-3 w-3" />
+              Eletroposto Padrão
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col justify-between gap-2 text-xs text-slate-400 sm:flex-row">
+        <div className="mt-6 flex flex-col justify-between gap-2 text-xs text-tinta-inversa-2 sm:flex-row">
           <p>
             {viewMode === "equipe"
-              ? "Camada de integração comercial e pré-atendimento técnico — visão operacional de demonstração."
-              : "Engenharia Elétrica, Energia Solar, Infraestrutura e Mobilidade Elétrica sob o mesmo padrão técnico."}
+              ? "Visão operacional para demonstração de triagem comercial e integração das 4 frentes."
+              : "Engenharia elétrica, energia solar, infraestrutura de TI e mobilidade elétrica."}
           </p>
-          <p className="font-mono text-[11px] text-slate-500">
-            @eng.rogeriobatista
-          </p>
+          <p className="font-mono">@eng.rogeriobatista</p>
         </div>
       </div>
     </footer>

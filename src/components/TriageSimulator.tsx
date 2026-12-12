@@ -1,23 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import {
-  Zap,
-  FileCheck2,
-  PlugZap,
-  GraduationCap,
-  MessageSquare,
-  Database,
-  Copy,
-  Check,
-  Sparkles,
-  Send,
-  Clock,
-  FileText,
-  ShieldCheck,
-  User,
-  Wrench,
-} from "lucide-react";
+import { Copy, Check, Send } from "lucide-react";
 import {
   TRIAGE_TRACKS,
   REGIONS,
@@ -32,13 +16,6 @@ interface TriageSimulatorProps {
   selectedTrack: TriageTrackId;
   onChangeTrack: (track: TriageTrackId) => void;
 }
-
-const trackIcons: Record<TriageTrackId, typeof Zap> = {
-  eletrico_solar: Zap,
-  laudo_pericia: FileCheck2,
-  eletroposto_tcharge: PlugZap,
-  curso_montador: GraduationCap,
-};
 
 const DEMO_WHATSAPP_NUMBER = "557988453785";
 
@@ -100,16 +77,16 @@ export function TriageSimulator({
 
   const whatsappMessage = useMemo(() => {
     const lines = [
-      `*ATENDIMENTO — ECOSSISTEMA ENG. ROGÉRIO BATISTA*`,
+      `*ATENDIMENTO: ENG. ROGÉRIO BATISTA*`,
       `Protocolo: ${protocolId}`,
-      `Vertical: ${trackConfig.routedBrand}`,
+      `Empresa: ${trackConfig.routedBrand}`,
       `Equipe destino: ${trackConfig.responsibleTeam}`,
       ``,
-      `*Dados da solicitação:*`,
-      `- Nome / Empresa: ${contactName.trim() || "Não informado"}`,
-      `- Frente: ${trackConfig.label}`,
+      `*Dados informados:*`,
+      `- Nome ou empresa: ${contactName.trim() || "Não informado"}`,
+      `- Serviço: ${trackConfig.label}`,
       `- Perfil: ${activeProfile}`,
-      `- Localização: ${region}`,
+      `- Cidade / Estado: ${region}`,
       `- Necessidade principal: ${activeNeed}`,
     ];
 
@@ -120,15 +97,15 @@ export function TriageSimulator({
     if (includeSynergy) {
       lines.push(
         ``,
-        `*Serviço complementar de interesse:*`,
+        `*Avaliação complementar solicitada:*`,
         `+ ${trackConfig.synergySuggestion.targetBrand}: ${trackConfig.synergySuggestion.title}`
       );
     }
 
     lines.push(
       ``,
-      `*Próximo passo:*`,
-      `Enviar: ${trackConfig.requiredDocs[0]}.`
+      `*Documento para agilizar o orçamento:*`,
+      `${trackConfig.requiredDocs[0]}.`
     );
 
     return lines.join("\n");
@@ -146,7 +123,7 @@ export function TriageSimulator({
   const crmPayload = useMemo(
     () => ({
       protocolo: protocolId,
-      origem: "portal_unificado_ecossistema",
+      origem: "portal_rogerio_batista",
       vertical_principal: trackConfig.routedBrand,
       equipe_destino: trackConfig.responsibleTeam,
       sla_alvo: trackConfig.sla,
@@ -199,67 +176,71 @@ export function TriageSimulator({
   return (
     <section
       id="triagem"
-      className="border-b border-[#DCE3EB] bg-[#F7F9FB] bg-light-grid py-16 lg:py-20"
+      className="border-y border-linha bg-fundo py-16 sm:py-20 lg:py-24"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        {/* Moldura do capítulo com alternador à direita */}
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <h2 className="font-display text-2xl font-bold tracking-tight text-[#0B1B2B] sm:text-3xl">
+            <p className="rotulo text-marca">
+              {isTeamView ? "Bastidores da triagem" : "Orçamento direto"}
+            </p>
+            <h2 className="mt-2 font-display text-3xl font-bold text-tinta sm:text-4xl">
               {isTeamView
-                ? "Simulador de Triagem Inteligente (Bastidores)"
-                : "Solicite seu orçamento ou atendimento técnico"}
+                ? "Como o pedido chega pronto na equipe"
+                : "Responda 3 perguntas e mande direto no WhatsApp"}
+              <span className="text-marca">.</span>
             </h2>
-            <p className="mt-2.5 text-base text-[#526273]">
+            <p className="mt-3 text-base text-tinta-2">
               {isTeamView
-                ? "Visualização operacional: veja como os dados técnicos são qualificados, roteados para a equipe certa e estruturados em tempo real para WhatsApp e CRM."
-                : "Escolha a frente desejada e responda 3 perguntas rápidas. Seu pedido já chega organizado no WhatsApp da nossa equipe técnica para um retorno mais ágil."}
+                ? "A triagem coleta perfil, cidade e escopo antes do primeiro oi, roteia para a frente certa e já gera a ficha do CRM."
+                : "Em menos de um minuto você informa o básico da sua obra ou imóvel e já fala com a equipe técnica certa."}
             </p>
           </div>
 
-          {/* Inline mirror of the mode toggle */}
-          <div className="flex flex-col items-start gap-2 lg:items-end">
-            <div className="inline-flex items-center rounded-lg border border-[#CBD5E1] bg-white p-1 text-xs">
-              <button
-                type="button"
-                onClick={() => onChangeViewMode("cliente")}
-                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium transition-colors cursor-pointer ${
-                  !isTeamView
-                    ? "bg-[#0B1B2B] text-white"
-                    : "text-[#526273] hover:text-[#0B1B2B]"
-                }`}
-              >
-                <User className="h-3.5 w-3.5" />
-                Visão do Cliente
-              </button>
-              <button
-                type="button"
-                onClick={() => onChangeViewMode("equipe")}
-                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 font-medium transition-colors cursor-pointer ${
-                  isTeamView
-                    ? "bg-[#D98218] text-[#0B1B2B] font-semibold"
-                    : "text-[#526273] hover:text-[#0B1B2B]"
-                }`}
-              >
-                <Wrench className="h-3.5 w-3.5" />
-                Visão da Equipe
-              </button>
-            </div>
+          <div
+            role="group"
+            aria-label="Modo do simulador"
+            className="inline-flex self-start rounded-[var(--r-controle)] border border-linha-forte bg-superficie p-0.5 text-xs lg:self-auto"
+          >
+            <button
+              type="button"
+              onClick={() => onChangeViewMode("cliente")}
+              className={`min-h-[38px] rounded-[6px] px-3.5 font-medium transition-colors duration-150 cursor-pointer ${
+                !isTeamView
+                  ? "bg-acao text-acao-texto"
+                  : "text-tinta-2 hover:text-tinta"
+              }`}
+            >
+              Visão do Cliente
+            </button>
+            <button
+              type="button"
+              onClick={() => onChangeViewMode("equipe")}
+              className={`min-h-[38px] rounded-[6px] px-3.5 font-medium transition-colors duration-150 cursor-pointer ${
+                isTeamView
+                  ? "bg-marca text-acao-texto"
+                  : "text-tinta-2 hover:text-tinta"
+              }`}
+            >
+              Visão da Equipe
+            </button>
           </div>
         </div>
 
-        {/* Quick Demo Presets — Team View ONLY */}
+        {/* Cenários prontos de 1 clique: visíveis apenas na Visão da Equipe */}
         {isTeamView && (
-          <div className="mt-6 rounded-xl border border-amber-200/80 bg-amber-50/70 p-4">
-            <span className="block text-xs font-semibold text-[#0B1B2B]">
-              Cenários prontos para demonstração ao vivo (1 clique):
-            </span>
-            <div className="mt-2.5 flex flex-wrap gap-2">
+          <div className="mt-8 border-y border-linha py-4">
+            <p className="rotulo text-tinta-3">
+              Cenários rápidos para testar na reunião
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
               {DEMO_PRESETS.map((preset, idx) => (
                 <button
                   key={preset.label}
                   type="button"
                   onClick={() => applyPreset(idx)}
-                  className="rounded-lg border border-[#CBD5E1] bg-white px-3 py-1.5 text-xs font-medium text-[#243447] transition-colors hover:border-[#0B1B2B] hover:text-[#0B1B2B] cursor-pointer"
+                  className="min-h-[40px] rounded-[var(--r-controle)] border border-linha-forte bg-superficie px-3.5 text-xs font-medium text-tinta transition-colors duration-150 hover:border-marca hover:text-marca cursor-pointer"
                 >
                   {preset.label}
                 </button>
@@ -268,75 +249,51 @@ export function TriageSimulator({
           </div>
         )}
 
-        {/* Main Split Interactive Workbench */}
-        <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* LEFT: Qualification form */}
-          <div className="rounded-2xl border border-[#DCE3EB] bg-white p-6 shadow-sm lg:col-span-7 sm:p-7">
-            {/* Step 1: Track selection */}
+        {/* Bancada dividida 7/5 */}
+        <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+          {/* ESQUERDA (7/12): formulário limpo */}
+          <div className="rounded-[var(--r-bloco)] border border-linha-forte bg-superficie p-6 sm:p-8 lg:col-span-7">
             <div>
-              <div className="flex items-center justify-between">
-                <span className="font-display text-sm font-bold text-[#0B1B2B]">
-                  {isTeamView
-                    ? "1. Frente desejada"
-                    : "1. Qual serviço você precisa hoje?"}
-                </span>
-                {isTeamView && (
-                  <span className="font-mono text-xs text-[#526273]">
-                    Roteamento automático
-                  </span>
-                )}
-              </div>
-
+              <span className="block font-display text-base font-bold text-tinta">
+                1. Qual serviço você precisa?
+              </span>
               <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 {(Object.keys(TRIAGE_TRACKS) as TriageTrackId[]).map((key) => {
                   const item = TRIAGE_TRACKS[key];
-                  const Icon = trackIcons[key];
                   const isSelected = key === selectedTrack;
                   return (
                     <button
                       key={key}
                       type="button"
                       onClick={() => handleTrackSwitch(key)}
-                      className={`flex items-center gap-3 rounded-xl border p-3.5 text-left transition-all cursor-pointer ${
+                      className={`min-h-[56px] rounded-[var(--r-controle)] border px-4 py-3 text-left transition-colors duration-150 cursor-pointer ${
                         isSelected
-                          ? "border-[#0B1B2B] bg-[#0B1B2B] text-white"
-                          : "border-[#DCE3EB] bg-[#F7F9FB] text-[#243447] hover:border-[#9FB0C2]"
+                          ? "border-acao bg-acao text-acao-texto"
+                          : "border-linha-forte bg-fundo text-tinta hover:border-tinta"
                       }`}
                     >
-                      <div
-                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${
-                          isSelected
-                            ? "bg-white/12 text-[#D98218]"
-                            : "bg-white text-[#0B1B2B] border border-[#DCE3EB]"
+                      <span className="block font-display text-sm font-bold">
+                        {item.shortLabel}
+                      </span>
+                      <span
+                        className={`mt-0.5 block text-xs ${
+                          isSelected ? "text-tinta-inversa-2" : "text-tinta-3"
                         }`}
                       >
-                        <Icon className="h-4.5 w-4.5" />
-                      </div>
-                      <div className="min-w-0">
-                        <span className="block truncate font-display text-sm font-semibold">
-                          {item.shortLabel}
-                        </span>
-                        <span
-                          className={`block truncate text-xs ${
-                            isSelected ? "text-slate-300" : "text-[#526273]"
-                          }`}
-                        >
-                          {item.routedBrand}
-                        </span>
-                      </div>
+                        {item.routedBrand}
+                      </span>
                     </button>
                   );
                 })}
               </div>
             </div>
 
-            {/* Step 2: 3 Quick Qualification Questions */}
-            <div className="mt-6 space-y-5 border-t border-[#DCE3EB] pt-6">
+            <div className="mt-6 space-y-6 border-t border-linha pt-6">
               <div>
-                <label className="block font-display text-sm font-bold text-[#0B1B2B]">
-                  2. Perfil do imóvel ou atendimento
-                </label>
-                <div className="mt-2.5 flex flex-wrap gap-2">
+                <span className="block font-display text-base font-bold text-tinta">
+                  2. Tipo de imóvel ou atendimento
+                </span>
+                <div className="mt-3 flex flex-wrap gap-2">
                   {trackConfig.profiles.map((item) => {
                     const active = activeProfile === item;
                     return (
@@ -344,10 +301,10 @@ export function TriageSimulator({
                         key={item}
                         type="button"
                         onClick={() => setProfile(item)}
-                        className={`rounded-lg border px-3 py-2 text-xs font-medium transition-colors cursor-pointer ${
+                        className={`min-h-[40px] rounded-[var(--r-controle)] border px-3.5 text-sm font-medium transition-colors duration-150 cursor-pointer ${
                           active
-                            ? "border-[#D98218] bg-amber-50 text-[#0B1B2B]"
-                            : "border-[#DCE3EB] bg-white text-[#243447] hover:border-[#9FB0C2]"
+                            ? "border-marca bg-marca-suave text-tinta"
+                            : "border-linha-forte bg-superficie text-tinta-2 hover:border-tinta hover:text-tinta"
                         }`}
                       >
                         {item}
@@ -357,19 +314,19 @@ export function TriageSimulator({
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="triage-region"
-                    className="block font-display text-sm font-bold text-[#0B1B2B]"
+                    className="block font-display text-base font-bold text-tinta"
                   >
-                    3. Cidade / Estado
+                    3. Cidade e estado
                   </label>
                   <select
                     id="triage-region"
                     value={region}
                     onChange={(e) => setRegion(e.target.value)}
-                    className="mt-2 w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0B1B2B] focus:border-[#0B1B2B] focus:outline-none"
+                    className="mt-2 min-h-[44px] w-full rounded-[var(--r-controle)] border border-linha-forte bg-superficie px-3.5 text-sm text-tinta"
                   >
                     {REGIONS.map((reg) => (
                       <option key={reg} value={reg}>
@@ -382,15 +339,15 @@ export function TriageSimulator({
                 <div>
                   <label
                     htmlFor="triage-need"
-                    className="block font-display text-sm font-bold text-[#0B1B2B]"
+                    className="block font-display text-base font-bold text-tinta"
                   >
-                    4. Necessidade principal
+                    4. O que precisa resolver
                   </label>
                   <select
                     id="triage-need"
                     value={activeNeed}
                     onChange={(e) => setNeed(e.target.value)}
-                    className="mt-2 w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2.5 text-sm text-[#0B1B2B] focus:border-[#0B1B2B] focus:outline-none"
+                    className="mt-2 min-h-[44px] w-full rounded-[var(--r-controle)] border border-linha-forte bg-superficie px-3.5 text-sm text-tinta"
                   >
                     {trackConfig.needs.map((item) => (
                       <option key={item} value={item}>
@@ -401,12 +358,11 @@ export function TriageSimulator({
                 </div>
               </div>
 
-              {/* Optional context fields */}
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="triage-name"
-                    className="block text-xs font-semibold text-[#526273]"
+                    className="block text-sm font-medium text-tinta-2"
                   >
                     Seu nome ou empresa (opcional)
                   </label>
@@ -415,268 +371,229 @@ export function TriageSimulator({
                     type="text"
                     value={contactName}
                     onChange={(e) => setContactName(e.target.value)}
-                    placeholder="Ex: João Silva / Cond. Jardins"
-                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-sm text-[#0B1B2B] focus:border-[#0B1B2B] focus:outline-none"
+                    placeholder="Ex.: Carlos Eduardo / Clínica Jardins"
+                    className="mt-1.5 min-h-[44px] w-full rounded-[var(--r-controle)] border border-linha-forte bg-superficie px-3.5 text-sm text-tinta placeholder:text-tinta-3"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="triage-note"
-                    className="block text-xs font-semibold text-[#526273]"
+                    className="block text-sm font-medium text-tinta-2"
                   >
-                    Detalhe breve (valor da conta, vagas ou prazo)
+                    Detalhe rápido (conta de luz, vagas ou prazo)
                   </label>
                   <input
                     id="triage-note"
                     type="text"
                     value={extraNote}
                     onChange={(e) => setExtraNote(e.target.value)}
-                    placeholder="Ex: Conta média R$ 2.500/mês"
-                    className="mt-1.5 w-full rounded-lg border border-[#CBD5E1] bg-white px-3.5 py-2 text-sm text-[#0B1B2B] focus:border-[#0B1B2B] focus:outline-none"
+                    placeholder="Ex.: Fatura Energisa em torno de R$ 2.500"
+                    className="mt-1.5 min-h-[44px] w-full rounded-[var(--r-controle)] border border-linha-forte bg-superficie px-3.5 text-sm text-tinta placeholder:text-tinta-3"
                   />
                 </div>
               </div>
 
-              {/* Complementary Service Option */}
-              <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
+              {/* Opção de serviço complementar */}
+              <div className="border-t border-linha pt-5">
                 <label className="flex items-start gap-3 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={includeSynergy}
                     onChange={(e) => setIncludeSynergy(e.target.checked)}
-                    className="mt-1 h-4 w-4 rounded border-emerald-400 accent-[#0E9F6E]"
+                    className="mt-1 h-4 w-4 shrink-0 accent-[var(--ok)]"
                   />
-                  <div className="text-sm">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1 font-semibold text-[#0B1B2B]">
-                        <Sparkles className="h-3.5 w-3.5 text-[#0E9F6E]" />
-                        {isTeamView
-                          ? "Sinergia automática detectada:"
-                          : "Deseja aproveitar e incluir uma avaliação complementar?"}
-                      </span>
-                      <span className="rounded bg-white px-2 py-0.5 font-mono text-xs font-medium text-emerald-800 border border-emerald-200">
-                        {trackConfig.synergySuggestion.targetBrand}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-xs leading-relaxed text-[#243447]">
-                      <strong>{trackConfig.synergySuggestion.title}.</strong>{" "}
+                  <div className="text-sm leading-relaxed">
+                    <span className="font-semibold text-tinta">
+                      {isTeamView
+                        ? `Cross-sell sugerido (${trackConfig.synergySuggestion.targetBrand}): `
+                        : "Quero aproveitar a visita e avaliar também: "}
+                    </span>
+                    <span className="text-tinta-2">
+                      {trackConfig.synergySuggestion.title}.{" "}
                       {trackConfig.synergySuggestion.description}
-                    </p>
+                    </span>
                   </div>
                 </label>
               </div>
             </div>
           </div>
 
-          {/* RIGHT: Clean Client Summary OR Full Team Technical Output */}
+          {/* DIREITA (5/12): Folha limpa do Cliente OU Console técnico da Equipe */}
           {!isTeamView ? (
-            <div className="flex flex-col justify-between rounded-2xl border border-[#1E3349] bg-[#0B1B2B] p-6 text-white shadow-lg lg:col-span-5">
-              <div>
-                <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <div>
-                    <p className="font-display text-base font-bold text-white">
-                      Resumo do seu atendimento
-                    </p>
-                    <p className="mt-0.5 text-xs text-slate-300">
-                      Direcionado para {trackConfig.routedBrand}
-                    </p>
-                  </div>
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-300">
-                    <ShieldCheck className="h-5 w-5" />
-                  </div>
-                </div>
+            <div className="rounded-[var(--r-bloco)] border border-linha-forte bg-superficie p-6 sm:p-8 lg:col-span-5">
+              <p className="rotulo text-tinta-3">Resumo do pedido</p>
+              <h3 className="mt-1 font-display text-xl font-bold text-tinta">
+                {trackConfig.routedBrand}
+              </h3>
 
-                <dl className="mt-5 space-y-3.5 text-sm">
-                  <div className="flex justify-between gap-4 border-b border-white/10 pb-2.5">
-                    <dt className="text-slate-400">Frente</dt>
-                    <dd className="text-right font-medium text-white">
-                      {trackConfig.label}
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-4 border-b border-white/10 pb-2.5">
-                    <dt className="text-slate-400">Perfil</dt>
-                    <dd className="text-right font-medium text-white">
-                      {activeProfile}
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-4 border-b border-white/10 pb-2.5">
-                    <dt className="text-slate-400">Localização</dt>
-                    <dd className="text-right font-medium text-white">
-                      {region}
-                    </dd>
-                  </div>
-                  <div className="border-b border-white/10 pb-2.5">
-                    <dt className="text-slate-400">Necessidade principal</dt>
-                    <dd className="mt-1 font-medium text-white">
-                      {activeNeed}
-                    </dd>
-                  </div>
-                  {includeSynergy && (
-                    <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5">
-                      <dt className="text-xs font-semibold text-emerald-300">
-                        Avaliação complementar incluída
-                      </dt>
-                      <dd className="mt-1 text-xs leading-relaxed text-slate-200">
-                        {trackConfig.synergySuggestion.title} (
-                        {trackConfig.synergySuggestion.targetBrand})
-                      </dd>
-                    </div>
-                  )}
-                </dl>
-
-                <div className="mt-5 rounded-xl border border-white/10 bg-white/5 p-4">
-                  <p className="text-xs font-semibold text-slate-200">
-                    Para agilizar seu orçamento no WhatsApp, tenha em mãos:
-                  </p>
-                  <ul className="mt-2 space-y-1.5 text-xs text-slate-300">
-                    {trackConfig.requiredDocs.map((doc) => (
-                      <li key={doc} className="flex items-start gap-2">
-                        <span className="text-[#D98218]">•</span>
-                        <span>{doc}</span>
-                      </li>
-                    ))}
-                  </ul>
+              <dl className="mt-5 divide-y divide-linha text-sm">
+                <div className="py-3">
+                  <dt className="text-xs text-tinta-3">Serviço</dt>
+                  <dd className="mt-0.5 font-medium text-tinta">
+                    {trackConfig.label}
+                  </dd>
                 </div>
+                <div className="py-3">
+                  <dt className="text-xs text-tinta-3">Perfil</dt>
+                  <dd className="mt-0.5 font-medium text-tinta">
+                    {activeProfile}
+                  </dd>
+                </div>
+                <div className="py-3">
+                  <dt className="text-xs text-tinta-3">Local</dt>
+                  <dd className="mt-0.5 font-medium text-tinta">{region}</dd>
+                </div>
+                <div className="py-3">
+                  <dt className="text-xs text-tinta-3">Necessidade</dt>
+                  <dd className="mt-0.5 font-medium text-tinta">
+                    {activeNeed}
+                  </dd>
+                </div>
+                {includeSynergy && (
+                  <div className="py-3">
+                    <dt className="text-xs font-semibold text-ok">
+                      Avaliação complementar incluída
+                    </dt>
+                    <dd className="mt-0.5 text-tinta-2">
+                      {trackConfig.synergySuggestion.title} (
+                      {trackConfig.synergySuggestion.targetBrand})
+                    </dd>
+                  </div>
+                )}
+              </dl>
+
+              <div className="mt-5 border-t border-linha pt-4">
+                <p className="text-xs font-semibold text-tinta-2">
+                  Se puder, já deixe separado para enviar na conversa:
+                </p>
+                <ul className="mt-2 space-y-1.5 text-xs leading-relaxed text-tinta-3">
+                  {trackConfig.requiredDocs.map((doc) => (
+                    <li key={doc}>• {doc}</li>
+                  ))}
+                </ul>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-white/10">
+              <div className="mt-6">
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0E9F6E] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#0B875D]"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[var(--r-controle)] bg-ok px-5 text-base font-semibold text-acao-texto transition-colors duration-150 hover:bg-ok-forte"
                 >
                   <Send className="h-4 w-4" />
-                  Solicitar Orçamento no WhatsApp
+                  Solicitar orçamento no WhatsApp
                 </a>
-                <p className="mt-2.5 text-center text-xs text-slate-400">
-                  Atendimento técnico conduzido pela equipe do Eng. Rogério
-                  Batista.
-                </p>
               </div>
             </div>
           ) : (
-            <div className="flex flex-col rounded-2xl border border-[#1E3349] bg-[#0B1B2B] text-white shadow-lg lg:col-span-5">
-              {/* Output header + tabs */}
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
+            <div className="rounded-[var(--r-bloco)] bg-escuro p-6 text-tinta-inversa sm:p-7 lg:col-span-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-linha-inversa pb-4">
                 <div>
-                  <span className="font-mono text-xs text-[#F5B971]">
+                  <span className="font-mono text-xs text-marca-clara">
                     {protocolId}
                   </span>
-                  <p className="font-display text-sm font-semibold text-white">
-                    Saída estruturada em tempo real
-                  </p>
+                  <h3 className="mt-0.5 font-display text-lg font-bold text-tinta-inversa">
+                    Saída para equipe e CRM
+                  </h3>
                 </div>
 
-                <div className="inline-flex rounded-lg border border-white/15 bg-[#12263A] p-1">
+                <div className="inline-flex rounded-[var(--r-controle)] border border-linha-inversa bg-escuro-elevado p-0.5 text-xs">
                   <button
                     type="button"
                     onClick={() => setOutputTab("whatsapp")}
-                    className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                    className={`min-h-[34px] rounded-[6px] px-3 font-medium transition-colors duration-150 cursor-pointer ${
                       outputTab === "whatsapp"
-                        ? "bg-[#0E9F6E] text-white"
-                        : "text-slate-300 hover:text-white"
+                        ? "bg-ok text-acao-texto"
+                        : "text-tinta-inversa-2 hover:text-tinta-inversa"
                     }`}
                   >
-                    <MessageSquare className="h-3.5 w-3.5" />
                     WhatsApp
                   </button>
                   <button
                     type="button"
                     onClick={() => setOutputTab("crm")}
-                    className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                    className={`min-h-[34px] rounded-[6px] px-3 font-medium transition-colors duration-150 cursor-pointer ${
                       outputTab === "crm"
-                        ? "bg-[#D98218] text-[#0B1B2B] font-semibold"
-                        : "text-slate-300 hover:text-white"
+                        ? "bg-marca text-acao-texto"
+                        : "text-tinta-inversa-2 hover:text-tinta-inversa"
                     }`}
                   >
-                    <Database className="h-3.5 w-3.5" />
                     CRM / JSON
                   </button>
                 </div>
               </div>
 
-              {/* Routing summary bar */}
-              <div className="grid grid-cols-2 gap-3 border-b border-white/10 bg-[#12263A]/70 px-5 py-3 text-xs">
+              <dl className="mt-4 grid grid-cols-2 gap-4 border-b border-linha-inversa pb-4 text-xs">
                 <div>
-                  <span className="block text-slate-400">Equipe roteada</span>
-                  <span className="mt-0.5 block font-medium text-white">
+                  <dt className="text-tinta-inversa-2">Equipe roteada</dt>
+                  <dd className="mt-1 font-medium text-tinta-inversa">
                     {trackConfig.responsibleTeam}
-                  </span>
+                  </dd>
                 </div>
                 <div>
-                  <span className="block text-slate-400">SLA recomendado</span>
-                  <span className="mt-0.5 inline-flex items-center gap-1 font-medium text-emerald-300">
-                    <Clock className="h-3 w-3" />
+                  <dt className="text-tinta-inversa-2">Prazo de resposta</dt>
+                  <dd className="mt-1 font-medium text-marca-clara">
                     {trackConfig.sla}
-                  </span>
+                  </dd>
                 </div>
-              </div>
+              </dl>
 
-              {/* Dynamic Preview Body */}
-              <div className="flex-1 p-5">
+              <div className="mt-4">
                 {outputTab === "whatsapp" ? (
-                  <div className="rounded-xl border border-emerald-500/25 bg-[#10252A] p-4 font-sans text-xs leading-relaxed text-slate-100 whitespace-pre-wrap">
+                  <div className="rounded-[var(--r-controle)] border border-linha-inversa bg-escuro-elevado p-4 font-sans text-xs leading-relaxed text-tinta-inversa whitespace-pre-wrap">
                     {whatsappMessage}
                   </div>
                 ) : (
-                  <div className="rounded-xl border border-white/10 bg-[#08131F] p-4 font-mono text-[11px] leading-relaxed text-emerald-300 overflow-x-auto">
+                  <div className="overflow-x-auto rounded-[var(--r-controle)] border border-linha-inversa bg-escuro-elevado p-4 font-mono text-xs leading-relaxed text-marca-clara">
                     <pre>{JSON.stringify(crmPayload, null, 2)}</pre>
                   </div>
                 )}
-
-                {/* Checklist of docs to request */}
-                <div className="mt-4 rounded-xl border border-white/10 bg-white/5 p-3.5">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-200">
-                    <FileText className="h-3.5 w-3.5 text-[#D98218]" />
-                    Checklist automático de documentos para cotação
-                  </div>
-                  <ul className="mt-2 space-y-1 text-xs text-slate-300">
-                    {trackConfig.requiredDocs.map((doc) => (
-                      <li key={doc} className="flex items-start gap-2">
-                        <span className="text-[#0E9F6E]">•</span>
-                        <span>{doc}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
               </div>
 
-              {/* Action buttons + Demo Notice */}
-              <div className="border-t border-white/10 px-5 py-4">
-                <div className="flex flex-wrap items-center gap-2.5">
-                  <a
-                    href={whatsappUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#0E9F6E] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0B875D]"
-                  >
-                    <Send className="h-4 w-4" />
-                    Abrir resumo no WhatsApp
-                  </a>
-                  <button
-                    type="button"
-                    onClick={handleCopy}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-white/20 bg-white/5 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/10 cursor-pointer"
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="h-4 w-4 text-emerald-400" />
-                        Copiado
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="h-4 w-4" />
-                        Copiar
-                      </>
-                    )}
-                  </button>
-                </div>
-                <p className="mt-2.5 text-center text-[11px] text-slate-400">
-                  Modo demonstração: o envio direciona para o WhatsApp de teste
-                  da apresentação.
+              <div className="mt-4 border-t border-linha-inversa pt-4 text-xs text-tinta-inversa-2">
+                <p className="font-semibold text-tinta-inversa">
+                  Checklist automático de pré-orçamento:
                 </p>
+                <ul className="mt-1.5 space-y-1">
+                  {trackConfig.requiredDocs.map((doc) => (
+                    <li key={doc}>• {doc}</li>
+                  ))}
+                </ul>
               </div>
+
+              <div className="mt-6 flex flex-wrap gap-2.5">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-[48px] flex-1 items-center justify-center gap-2 rounded-[var(--r-controle)] bg-ok px-4 text-sm font-semibold text-acao-texto transition-colors duration-150 hover:bg-ok-forte"
+                >
+                  <Send className="h-4 w-4" />
+                  Enviar para WhatsApp
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopy}
+                  className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-[var(--r-controle)] border border-linha-inversa bg-escuro-elevado px-4 text-sm font-medium text-tinta-inversa transition-colors duration-150 hover:border-tinta-inversa cursor-pointer"
+                >
+                  {copied ? (
+                    <>
+                      <Check className="h-4 w-4 text-marca-clara" />
+                      Copiado
+                    </>
+                  ) : (
+                    <>
+                      <Copy className="h-4 w-4" />
+                      Copiar
+                    </>
+                  )}
+                </button>
+              </div>
+
+              <p className="mt-3 text-center text-xs text-tinta-inversa-2">
+                Modo demonstração: o envio direciona para o WhatsApp de teste da
+                apresentação.
+              </p>
             </div>
           )}
         </div>

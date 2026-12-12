@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Inter, IBM_Plex_Mono } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Instrument_Sans,
+  IBM_Plex_Mono,
+} from "next/font/google";
 import "./globals.css";
 
-const plusJakarta = Plus_Jakarta_Sans({
+const bricolage = Bricolage_Grotesque({
   variable: "--font-display",
   subsets: ["latin"],
   weight: ["500", "600", "700", "800"],
 });
 
-const inter = Inter({
+const instrument = Instrument_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -21,9 +25,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Eng. Rogério Batista | Portal Unificado do Ecossistema",
+  title: "Eng. Rogério Batista | Engenharia Elétrica, Solar e Mobilidade",
   description:
-    "Engenharia Elétrica, Energia Solar, Mobilidade Elétrica e Infraestrutura integradas sob um único padrão técnico em Aracaju/SE, Nordeste e Brasil.",
+    "Projetos elétricos, energia solar, perícias, infraestrutura de TI e carregadores veiculares em Aracaju, Sergipe e Nordeste.",
 };
 
 export default function RootLayout({
@@ -34,9 +38,9 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${plusJakarta.variable} ${inter.variable} ${ibmPlexMono.variable} scroll-smooth antialiased`}
+      className={`${bricolage.variable} ${instrument.variable} ${ibmPlexMono.variable} scroll-smooth antialiased`}
     >
-      <body className="min-h-screen bg-[#F7F9FB] text-[#0B1B2B] font-sans selection:bg-[#D98218]/20 selection:text-[#0B1B2B]">
+      <body className="min-h-screen bg-fundo text-tinta font-sans">
         {children}
       </body>
     </html>

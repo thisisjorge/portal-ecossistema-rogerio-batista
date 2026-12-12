@@ -30,7 +30,7 @@ export default function Home() {
   ) => {
     setActiveVerticalId(verticalId);
     setSelectedTrack(track);
-    scrollToElement("verticais");
+    scrollToElement("empresas");
   };
 
   const handleStartVerticalTriage = (track: TriageTrackId) => {

@@ -8,13 +8,12 @@ export interface VerticalItem {
   id: string;
   name: string;
   handle: string;
-  tagline: string;
+  role: string;
   coverage: string;
-  accent: "amber" | "green" | "navy" | "teal";
   defaultTrack: TriageTrackId;
   summary: string;
   services: string[];
-  highlights: string[];
+  facts: string[];
   officialUrl: string;
   officialLabel: string;
   secondaryUrl?: string;
@@ -26,25 +25,24 @@ export const VERTICALS: VerticalItem[] = [
     id: "rj-solucoes",
     name: "RJ Soluções",
     handle: "@rjsolucoes_",
-    tagline: "Engenharia Elétrica, Energia Solar e Automação",
-    coverage: "SE · BA · AL · PE · PB",
-    accent: "amber",
+    role: "Engenharia elétrica, subestações e energia solar",
+    coverage: "SE, BA, AL, PE e PB",
     defaultTrack: "eletrico_solar",
     summary:
-      "Mais de 15 anos de atuação em projetos e execuções elétricas de baixa e média tensão, usinas solares, subestações e automação para imóveis residenciais, comerciais e industriais.",
+      "Atua há mais de 15 anos com projetos e execuções elétricas em casas, comércios e indústrias. Faz desde a adequação de entrada de energia e subestação até usinas solares e automação.",
     services: [
       "Projetos e instalações elétricas residenciais, comerciais e industriais",
-      "Subestações e adequação de entrada de energia",
-      "Sistemas de energia solar fotovoltaica",
-      "Automação elétrica e suporte técnico especializado",
+      "Subestações e aumento de carga junto à concessionária",
+      "Sistemas fotovoltaicos e automação elétrica",
+      "Suporte de engenharia para implantação de eletropostos",
     ],
-    highlights: [
-      "+15 anos de engenharia em campo",
-      "Atuação em 5 estados do Nordeste",
-      "Responsável técnica pela engenharia do Eletroposto Padrão",
+    facts: [
+      "Mais de 15 anos de obra elétrica em campo",
+      "Atendimento em cinco estados do Nordeste (SE, BA, AL, PE e PB)",
+      "Assina a engenharia elétrica das instalações do Eletroposto Padrão",
     ],
     officialUrl: "https://linktr.ee/rjsolucoes_",
-    officialLabel: "Acessar canais RJ Soluções",
+    officialLabel: "Abrir canais da RJ Soluções",
     secondaryUrl: "https://rjsolucoesbr.com.br",
     secondaryLabel: "rjsolucoesbr.com.br",
   },
@@ -52,25 +50,24 @@ export const VERTICALS: VerticalItem[] = [
     id: "mea-solutions",
     name: "m&a solutions",
     handle: "@measolutions",
-    tagline: "Energia Solar, Redes Estruturadas e Segurança Eletrônica",
-    coverage: "Aracaju/SE (Jabotiana) · Todo Sergipe",
-    accent: "teal",
+    role: "Energia solar, redes estruturadas e CFTV",
+    coverage: "Jabotiana, Aracaju/SE (todo Sergipe)",
     defaultTrack: "eletrico_solar",
     summary:
-      "Unidade focada em geração própria de energia solar dimensionada pela fatura real da Energisa, combinada com infraestrutura de TI, cabeamento estruturado, CFTV e controle de acesso em uma única equipe.",
+      "Dimensiona o sistema solar a partir da fatura real da Energisa, sem tabela pronta. A mesma equipe própria que instala os painéis também executa cabeamento de rede, câmeras de segurança e controle de acesso.",
     services: [
-      "Projeto e instalação de energia solar (residencial, comercial e industrial)",
-      "Redes estruturadas, cabeamento, racks e Wi-Fi corporativo",
-      "Projetos e instalação de câmeras de segurança (CFTV)",
-      "Controle de acesso e locação de impressoras",
+      "Projeto, homologação na Energisa e instalação de energia solar",
+      "Redes estruturadas, racks, cabeamento e Wi-Fi corporativo",
+      "Câmeras de segurança (CFTV) e controle de acesso",
+      "Locação de impressoras para empresas",
     ],
-    highlights: [
-      "Equipe própria do projeto à manutenção",
-      "Homologação junto à Energisa",
-      "Condições via cartão (até 18x) ou financiamento Banco BV (até 72x)",
+    facts: [
+      "Sede na Rua Antonio Cabral Tavares, 49, Jabotiana, Aracaju/SE",
+      "Equipe própria do projeto até a manutenção pós-obra",
+      "Parcelamento em até 18x no cartão ou financiamento Banco BV em até 72x",
     ],
     officialUrl: "https://www.measolutions.com.br/",
-    officialLabel: "Visitar site m&a solutions",
+    officialLabel: "Abrir site da m&a solutions",
     secondaryUrl: "https://beacons.ai/measolutions",
     secondaryLabel: "beacons.ai/measolutions",
   },
@@ -78,50 +75,48 @@ export const VERTICALS: VerticalItem[] = [
     id: "tcharge",
     name: "TCharge",
     handle: "@tcharge.br",
-    tagline: "Rede, Equipamentos e Franquia de Recarga Veicular",
-    coverage: "Operação Nacional · Brasil",
-    accent: "green",
+    role: "Carregadores veiculares, aplicativo e franquia",
+    coverage: "Operação no Brasil",
     defaultTrack: "eletroposto_tcharge",
     summary:
-      "Plataforma de mobilidade elétrica que reúne equipamentos de recarga, aplicativo Tcharge+ para motoristas e modelo de franquia para investidores e estabelecimentos montarem seu próprio eletroposto.",
+      "Reúne a venda de carregadores veiculares, o aplicativo Tcharge+ para motoristas encontrarem pontos de recarga e o modelo de franquia para quem quer montar e rentabilizar um eletroposto próprio.",
     services: [
-      "Modelo de franquia: seja dono de um Eletroposto TCharge",
-      "Fornecimento de carregadores veiculares e loja oficial",
-      "Aplicativo Tcharge+ (Google Play e App Store) para localização e recarga",
-      "Expansão de pontos de recarga em corredores comerciais e urbanos",
+      "Franquia de eletroposto comercial TCharge",
+      "Venda de carregadores veiculares pela loja oficial",
+      "Aplicativo Tcharge+ disponível na Google Play e na App Store",
+      "Implantação de estações em pontos comerciais e corredores urbanos",
     ],
-    highlights: [
-      "App Tcharge+ integrado à rede de estações",
-      "Equipamentos homologados usados no Eletroposto Padrão",
-      "Foco em rentabilização de vagas e mobilidade limpa",
+    facts: [
+      "Equipamentos utilizados nas obras do Eletroposto Padrão",
+      "Gestão de recarga e mapa de estações pelo App Tcharge+",
+      "Modelo aberto para estabelecimentos comerciais e investidores",
     ],
     officialUrl: "https://tcharge.com.br/links/",
-    officialLabel: "Acessar links TCharge",
+    officialLabel: "Abrir links da TCharge",
   },
   {
     id: "eletroposto-padrao",
     name: "Eletroposto Padrão",
     handle: "@eletroposto.padrao",
-    tagline: "Implantação Técnica e Formação de Montadores",
-    coverage: "Aracaju/SE · Capacitação Nacional",
-    accent: "navy",
+    role: "Implantação de eletropostos e curso de extensão",
+    coverage: "Aracaju/SE e capacitação nacional",
     defaultTrack: "curso_montador",
     summary:
-      "Frente dedicada à implantação padronizada de eletropostos — unindo equipamentos TCharge e engenharia elétrica da RJ Soluções — além do programa de extensão universitária para formação de montadores.",
+      "Executa a instalação completa de pontos de recarga combinando os equipamentos da TCharge com a engenharia da RJ Soluções. Também conduz o programa de extensão universitária na UniFuturo para formar montadores.",
     services: [
-      "Implantação completa de eletropostos para condomínios e comércios",
-      "Adequação técnica com engenharia RJ Soluções e hardware TCharge",
+      "Instalação de eletropostos em condomínios, lojas e restaurantes",
+      "Adequação do quadro elétrico e medição para vagas de recarga",
       "Programa de Extensão de Montadores de Carregadores Veiculares (UniFuturo)",
-      "Apoio executivo em estruturação jurídica e de investimentos",
+      "Apoio executivo na estruturação jurídica e de investimentos do ponto",
     ],
-    highlights: [
-      "Cases instalados: Cond. Groelândia, B&M, Les Alphes e China In Box",
-      "Integração nativa entre equipamento e engenharia",
-      "Certificação em extensão para instaladores elétricos",
+    facts: [
+      "Obras executadas no Cond. Groelândia, B&M, Les Alphes e China In Box",
+      "Hardware TCharge instalado com responsabilidade técnica da RJ Soluções",
+      "Formação prática de extensão universitária para eletricistas e integradores",
     ],
     officialUrl:
       "https://unifuturo.edu.br/curso-extensao-programa-de-montadores-e-carregadores-veiculares-eletricos",
-    officialLabel: "Programa de Extensão UniFuturo",
+    officialLabel: "Ver curso de extensão UniFuturo",
   },
 ];
 
@@ -145,122 +140,122 @@ export interface TriageTrackConfig {
 export const TRIAGE_TRACKS: Record<TriageTrackId, TriageTrackConfig> = {
   eletrico_solar: {
     id: "eletrico_solar",
-    label: "Projeto Elétrico / Energia Solar",
-    shortLabel: "Elétrico & Solar",
-    routedBrand: "RJ Soluções + m&a solutions",
-    responsibleTeam: "Comercial Técnico (Jéssica / Engenharia RJ)",
-    sla: "Retorno técnico em até 2h úteis",
+    label: "Projeto elétrico ou energia solar",
+    shortLabel: "Elétrica e Solar",
+    routedBrand: "RJ Soluções e m&a solutions",
+    responsibleTeam: "Comercial técnico (Jéssica / Engenharia RJ)",
+    sla: "Retorno em até 2h úteis",
     profiles: [
-      "Residencial (casa / alto consumo)",
+      "Casa ou apartamento",
       "Condomínio",
-      "Comercial (loja / clínica / escritório)",
-      "Industrial / Galpão",
+      "Comércio, clínica ou escritório",
+      "Galpão ou indústria",
     ],
     needs: [
-      "Redução de conta de luz com Energia Solar",
-      "Projeto elétrico ou adequação de carga / subestação",
-      "Energia Solar + Rede Estruturada / CFTV na mesma obra",
-      "Manutenção ou ampliação de sistema existente",
+      "Reduzir a conta de luz com energia solar",
+      "Projeto elétrico, aumento de carga ou subestação",
+      "Energia solar junto com rede de internet e câmeras",
+      "Manutenção ou ampliação de sistema que já existe",
     ],
     requiredDocs: [
       "Foto da última fatura de energia (Energisa ou distribuidora local)",
-      "Tipo de telhado ou área disponível para instalação",
+      "Informação sobre o tipo de telhado ou área disponível",
     ],
     synergySuggestion: {
       targetBrand: "Eletroposto Padrão + TCharge",
-      title: "Viabilidade de ponto de recarga veicular inclusa",
+      title: "Deixar o ponto pronto para carregador veicular",
       description:
-        "Aproveitar a visita técnica do dimensionamento solar ou elétrico para deixar a pré-disposição de carga para carregador veicular.",
+        "Na mesma visita técnica do projeto solar ou elétrico, já avaliamos a carga do quadro para instalar carregador de carro elétrico no futuro.",
     },
   },
   laudo_pericia: {
     id: "laudo_pericia",
-    label: "Laudo Técnico / Perícia Elétrica",
-    shortLabel: "Laudo & Perícia",
-    routedBrand: "Eng. Rogério Batista · RJ Soluções",
-    responsibleTeam: "Atendimento Direto — Eng. Rogério Batista",
-    sla: "Triagem prioritária com o engenheiro",
+    label: "Laudo técnico ou perícia elétrica",
+    shortLabel: "Laudo e Perícia",
+    routedBrand: "Eng. Rogério Batista (RJ Soluções)",
+    responsibleTeam: "Atendimento direto com o Eng. Rogério Batista",
+    sla: "Análise direta com o engenheiro",
     profiles: [
-      "Escritório Jurídico / Processo Judicial",
-      "Condomínio / Síndico",
-      "Empresa / Indústria",
-      "Proprietário de Imóvel",
+      "Escritório de advocacia ou processo judicial",
+      "Síndico ou administradora de condomínio",
+      "Empresa ou indústria",
+      "Proprietário de imóvel",
     ],
     needs: [
       "Perícia elétrica judicial ou assistência técnica",
-      "Laudo de conformidade (NBR 5410 / SPDA / Subestação)",
-      "Diagnóstico de falha, sinistro ou sobrecarga elétrica",
-      "Vistoria técnica para liberação de carregadores em condomínio",
+      "Laudo de conformidade (NBR 5410, SPDA ou subestação)",
+      "Investigação de falha, sobrecarga ou sinistro elétrico",
+      "Vistoria técnica para liberar carregadores em condomínio",
     ],
     requiredDocs: [
-      "Breve relato técnico ou número de processo/demanda",
-      "Plantas elétricas ou fotos do quadro geral (se disponíveis)",
+      "Resumo do caso ou número do processo, se houver",
+      "Fotos do quadro geral ou planta elétrica do local",
     ],
     synergySuggestion: {
       targetBrand: "RJ Soluções",
-      title: "Execução imediata das adequações apontadas no laudo",
+      title: "Orçamento da correção junto com o laudo",
       description:
-        "Após a emissão do diagnóstico ou laudo, a equipe da RJ Soluções pode orçar e executar as correções normativas sem retrabalho.",
+        "Se a vistoria apontar ajustes normativos no quadro ou na subestação, a equipe da RJ Soluções já entrega o custo da execução.",
     },
   },
   eletroposto_tcharge: {
     id: "eletroposto_tcharge",
-    label: "Carregador Veicular / Eletroposto",
-    shortLabel: "Eletroposto & TCharge",
-    routedBrand: "Eletroposto Padrão + TCharge",
-    responsibleTeam: "Especialista Mobilidade Elétrica + Engenharia RJ",
-    sla: "Estudo preliminar em até 4h úteis",
+    label: "Carregador veicular ou eletroposto",
+    shortLabel: "Carregador e Eletroposto",
+    routedBrand: "Eletroposto Padrão e TCharge",
+    responsibleTeam: "Mobilidade elétrica + Engenharia RJ",
+    sla: "Estudo inicial em até 4h úteis",
     profiles: [
-      "Investidor / Franqueado TCharge",
-      "Estabelecimento Comercial (restaurante, clínica, shopping)",
-      "Condomínio Residencial",
-      "Residência Particular",
+      "Investidor ou interessado em franquia TCharge",
+      "Estabelecimento comercial (restaurante, clínica, loja)",
+      "Condomínio residencial",
+      "Casa particular",
     ],
     needs: [
-      "Montar um Eletroposto comercial / Franquia TCharge",
-      "Instalar carregador(es) em condomínio com medição individual",
-      "Instalação residencial com adequação do quadro elétrico",
-      "Compra de equipamento carregador + instalação homologada",
+      "Montar um eletroposto comercial ou franquia TCharge",
+      "Instalar carregadores em condomínio com medição individual",
+      "Instalar carregador residencial com adequação do quadro",
+      "Comprar equipamento carregador com instalação técnica",
     ],
     requiredDocs: [
-      "Foto do quadro geral de distribuição e disjuntor de entrada",
+      "Foto do quadro geral de distribuição e do disjuntor de entrada",
       "Quantidade inicial de vagas previstas para recarga",
     ],
     synergySuggestion: {
       targetBrand: "m&a solutions + RJ Soluções",
-      title: "Geração solar + CFTV + conectividade do ponto",
+      title: "Usina solar e câmeras na área de recarga",
       description:
-        "Integrar energia solar para abater o custo de recarga e instalar CFTV/Wi-Fi estruturado da m&a solutions na área do eletroposto.",
+        "Podemos incluir o cálculo de energia solar para abater o consumo dos carregadores e instalar CFTV com Wi-Fi dedicado na vaga.",
     },
   },
   curso_montador: {
     id: "curso_montador",
-    label: "Curso de Montador (Extensão)",
-    shortLabel: "Curso de Montador",
-    routedBrand: "Eletroposto Padrão · Extensão UniFuturo",
-    responsibleTeam: "Coordenação Acadêmica e Turmas",
-    sla: "Envio imediato de ementa e próximas turmas",
+    label: "Curso de montador de carregadores",
+    shortLabel: "Curso UniFuturo",
+    routedBrand: "Eletroposto Padrão (Extensão UniFuturo)",
+    responsibleTeam: "Coordenação de turmas",
+    sla: "Envio imediato da ementa e datas",
     profiles: [
-      "Eletricista / Técnico em Eletrotécnica",
-      "Engenheiro Eletricista / Estudante de Engenharia",
-      "Integrador de Energia Solar buscando nova receita",
-      "Empresa querendo capacitar equipe própria",
+      "Eletricista ou técnico em eletrotécnica",
+      "Engenheiro eletricista ou estudante de engenharia",
+      "Integrador de energia solar",
+      "Empresa querendo treinar equipe própria",
     ],
     needs: [
-      "Inscrição na próxima turma do Programa de Extensão UniFuturo",
-      "Receber grade curricular, carga horária e investimento",
-      "Turma fechada / treinamento corporativo para equipe",
-      "Parceria técnica para atuação como montador credenciado",
+      "Garantir vaga na próxima turma do programa de extensão",
+      "Receber grade curricular, carga horária e valor",
+      "Fechar turma corporativa para equipe técnica",
+      "Entender como atuar na instalação de carregadores",
     ],
     requiredDocs: [
-      "Formação ou experiência atual na área elétrica",
-      "Preferência de formato e cidade de atuação",
+      "Experiência atual na área elétrica ou solar",
+      "Cidade onde pretende atuar como montador",
     ],
     synergySuggestion: {
       targetBrand: "TCharge + Eletroposto Padrão",
-      title: "Conexão com rede prática de instalações",
+      title: "Padrão técnico de instalação TCharge",
       description:
-        "Profissionais formados passam a conhecer o padrão técnico de instalação dos equipamentos TCharge utilizados nas obras do grupo.",
+        "Quem conclui a formação aprende a instalar seguindo o mesmo padrão usado nas obras do Eletroposto Padrão com equipamentos TCharge.",
     },
   },
 };
@@ -287,143 +282,128 @@ export interface DemoPreset {
 
 export const DEMO_PRESETS: DemoPreset[] = [
   {
-    label: "Empresário em Aracaju (Solar + Eletroposto)",
+    label: "Clínica em Aracaju (Solar + Vagas)",
     track: "eletrico_solar",
-    profile: "Comercial (loja / clínica / escritório)",
+    profile: "Comércio, clínica ou escritório",
     region: "Aracaju / SE",
-    need: "Redução de conta de luz com Energia Solar",
+    need: "Reduzir a conta de luz com energia solar",
     contactName: "Carlos Eduardo (Clínica Jardins)",
-    extraNote: "Conta média Energisa ~R$ 4.800/mês e estacionamento com 12 vagas.",
+    extraNote: "Conta Energisa em torno de R$ 4.800/mês e 12 vagas no estacionamento.",
   },
   {
-    label: "Síndico interessado em Eletroposto",
+    label: "Síndico na Atalaia (Eletroposto)",
     track: "eletroposto_tcharge",
-    profile: "Condomínio Residencial",
+    profile: "Condomínio residencial",
     region: "Aracaju / SE",
-    need: "Instalar carregador(es) em condomínio com medição individual",
+    need: "Instalar carregadores em condomínio com medição individual",
     contactName: "Marina Costa (Cond. Atalaia)",
-    extraNote: "4 moradores já possuem híbridos/elétricos e pediram estudo de carga.",
+    extraNote: "Quatro moradores já têm carro elétrico ou híbrido e pediram estudo de carga.",
   },
   {
-    label: "Indústria na BA (Subestação / Laudo)",
+    label: "Galpão na BA (Subestação / Laudo)",
     track: "laudo_pericia",
-    profile: "Empresa / Indústria",
+    profile: "Empresa ou indústria",
     region: "Bahia (BA)",
-    need: "Laudo de conformidade (NBR 5410 / SPDA / Subestação)",
+    need: "Laudo de conformidade (NBR 5410, SPDA ou subestação)",
     contactName: "Roberto Lima (Logística Feira)",
-    extraNote: "Expansão de galpão prevista para o próximo trimestre.",
+    extraNote: "Ampliação de galpão prevista para o próximo trimestre.",
   },
   {
-    label: "Integrador Solar (Curso UniFuturo)",
+    label: "Integrador Solar em PE (Curso)",
     track: "curso_montador",
-    profile: "Integrador de Energia Solar buscando nova receita",
+    profile: "Integrador de energia solar",
     region: "Pernambuco (PE)",
-    need: "Inscrição na próxima turma do Programa de Extensão UniFuturo",
+    need: "Garantir vaga na próxima turma do programa de extensão",
     contactName: "Thiago Moura",
-    extraNote: "Já instala sistemas fotovoltaicos e quer atender demandas de wallbox.",
+    extraNote: "Já trabalha com fotovoltaico e quer passar a instalar wallbox.",
   },
 ];
 
 export interface SynergyCase {
   id: string;
   title: string;
-  entryBrand: string;
-  entryAction: string;
-  expansionBrands: string[];
-  expansionAction: string;
-  businessImpact: string;
-  flowSteps: {
-    stage: string;
-    brand: string;
-    detail: string;
+  context: string;
+  practicalGain: string;
+  steps: {
+    phase: string;
+    company: string;
+    work: string;
   }[];
 }
 
 export const SYNERGY_CASES: SynergyCase[] = [
   {
     id: "solar-para-eletroposto",
-    title: "De Energia Solar para Mobilidade Elétrica",
-    entryBrand: "m&a solutions / RJ Soluções",
-    entryAction:
-      "Cliente solicita projeto fotovoltaico para residência de alto padrão ou empresa.",
-    expansionBrands: ["Eletroposto Padrão", "TCharge"],
-    expansionAction:
-      "Na mesma visita técnica, o engenheiro entrega o estudo de viabilidade e pré-disposição para carregador veicular abastecido pela própria usina solar.",
-    businessImpact:
-      "Eleva o ticket médio da obra sem custo adicional de prospecção e posiciona o cliente dentro do ecossistema TCharge.",
-    flowSteps: [
+    title: "Quem instala energia solar já prepara a vaga do carro elétrico",
+    context:
+      "O cliente chama a m&a solutions ou a RJ Soluções para baixar a fatura da Energisa em casa ou na empresa.",
+    practicalGain:
+      "Evita quebrar parede duas vezes e faz o cliente aproveitar a própria geração solar para carregar o carro.",
+    steps: [
       {
-        stage: "Entrada",
-        brand: "m&a solutions",
-        detail: "Dimensionamento solar pela fatura Energisa + financiamento Banco BV.",
+        phase: "1. Entrada",
+        company: "m&a solutions",
+        work: "Dimensiona o sistema solar pela conta de luz e organiza o financiamento (Banco BV até 72x).",
       },
       {
-        stage: "Engenharia",
-        brand: "RJ Soluções",
-        detail: "Verificação do quadro de carga e reserva de circuito dedicado.",
+        phase: "2. Quadro elétrico",
+        company: "RJ Soluções",
+        work: "Confere a capacidade do disjuntor geral e já deixa o circuito reservado para recarga.",
       },
       {
-        stage: "Expansão",
-        brand: "Eletroposto Padrão + TCharge",
-        detail: "Instalação do carregador veicular com equipamento homologado.",
+        phase: "3. Carregador",
+        company: "Eletroposto Padrão + TCharge",
+        work: "Instala o carregador homologado na vaga com a mesma equipe técnica que já conhece o imóvel.",
       },
     ],
   },
   {
     id: "obra-para-infra-ti",
-    title: "De Adequação Elétrica para Infraestrutura Completa",
-    entryBrand: "RJ Soluções",
-    entryAction:
-      "Comércio, clínica ou galpão contrata reforma elétrica, subestação ou automação.",
-    expansionBrands: ["m&a solutions"],
-    expansionAction:
-      "Aproveitando eletrocalhas e equipe em campo, a m&a solutions executa cabeamento estruturado, Wi-Fi corporativo, CFTV e controle de acesso.",
-    businessImpact:
-      "O cliente resolve toda a infraestrutura técnica com um único responsável e o grupo retém uma receita que normalmente iria para terceiros.",
-    flowSteps: [
+    title: "Obra elétrica comercial já sai com rede de dados e câmeras",
+    context:
+      "Uma clínica, loja ou galpão contrata a RJ Soluções para reforma elétrica, subestação ou automação.",
+    practicalGain:
+      "O dono do imóvel fecha elétrica, rede e segurança com um único responsável e evita atraso entre equipes diferentes na obra.",
+    steps: [
       {
-        stage: "Entrada",
-        brand: "RJ Soluções",
-        detail: "Projeto elétrico, subestação e adequação normativa da obra.",
+        phase: "1. Energia",
+        company: "RJ Soluções",
+        work: "Executa o projeto elétrico, adequa a subestação e organiza os quadros de distribuição.",
       },
       {
-        stage: "Integração",
-        brand: "m&a solutions",
-        detail: "Passagem simultânea de rede estruturada, rack e câmeras CFTV.",
+        phase: "2. Rede e CFTV",
+        company: "m&a solutions",
+        work: "Aproveita a infraestrutura aberta para passar cabeamento estruturado, rack, Wi-Fi e câmeras.",
       },
       {
-        stage: "Continuidade",
-        brand: "Ecossistema Unificado",
-        detail: "Manutenção preventiva e suporte único para o gestor do imóvel.",
+        phase: "3. Pós-obra",
+        company: "Equipe própria",
+        work: "Mantém a manutenção elétrica e de segurança no mesmo contato técnico.",
       },
     ],
   },
   {
     id: "franquia-para-engenharia",
-    title: "De Franquia TCharge para Entrega Chave na Mão",
-    entryBrand: "TCharge",
-    entryAction:
-      "Investidor ou estabelecimento decide instalar um ponto de recarga comercial TCharge.",
-    expansionBrands: ["RJ Soluções", "Eletroposto Padrão", "m&a solutions"],
-    expansionAction:
-      "RJ Soluções assina a adequação elétrica e ART; Eletroposto Padrão executa a montagem; m&a solutions garante conectividade e monitoramento por câmeras.",
-    businessImpact:
-      "Reduz o prazo entre o fechamento do ponto e o início da operação no App Tcharge+, com controle total de qualidade técnica.",
-    flowSteps: [
+    title: "Ponto comercial TCharge entregue pronto para operar no app",
+    context:
+      "Um empresário ou investidor decide instalar um eletroposto TCharge no estacionamento do negócio.",
+    practicalGain:
+      "Reduz o tempo entre comprar o equipamento e começar a faturar recargas no App Tcharge+.",
+    steps: [
       {
-        stage: "Entrada",
-        brand: "TCharge",
-        detail: "Definição do equipamento e modelo de operação no App Tcharge+.",
+        phase: "1. Equipamento",
+        company: "TCharge",
+        work: "Define o modelo do carregador e ativa o ponto no aplicativo Tcharge+.",
       },
       {
-        stage: "Implantação",
-        brand: "RJ Soluções + Eletroposto Padrão",
-        detail: "Estudo de carga, adequação elétrica, montagem e comissionamento.",
+        phase: "2. Obra técnica",
+        company: "RJ Soluções + Eletroposto Padrão",
+        work: "Faz o estudo de carga, adequa a entrada de energia, monta o eletroposto e emite a ART.",
       },
       {
-        stage: "Operação Segura",
-        brand: "m&a solutions",
-        detail: "Conectividade estável, CFTV na baia de recarga e opção de usina solar.",
+        phase: "3. Monitoramento",
+        company: "m&a solutions",
+        work: "Garante internet estável no carregador, câmera na baia e opção de placas solares para reduzir o custo do kWh.",
       },
     ],
   },
