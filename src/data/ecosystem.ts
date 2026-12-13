@@ -4,6 +4,221 @@ export type TriageTrackId =
   | "eletroposto_tcharge"
   | "curso_montador";
 
+export const UNIFUTURO_COURSE_URL =
+  "https://unifuturo.edu.br/curso-extensao-programa-de-montadores-e-carregadores-veiculares-eletricos";
+
+export const LINKEDIN_URL = "https://www.linkedin.com/in/rogeriobatistadejesus";
+
+export const PERSONAL_CREDENTIALS = [
+  "Engenheiro Eletricista (UNINASSAU)",
+  "Técnico em Automação e Eletrotécnica",
+  "Técnico em Mecânica Industrial",
+  "Técnico em Instrumentação e Controle de Processos Industriais (SENAI)",
+];
+
+export interface PersonalPillar {
+  id: string;
+  code: string;
+  title: string;
+  description: string;
+  deliverables: string[];
+  actionLabel: string;
+  actionTrack?: TriageTrackId;
+  externalUrl?: string;
+}
+
+export const PERSONAL_PILLARS: PersonalPillar[] = [
+  {
+    id: "pericias",
+    code: "01",
+    title: "Perícias técnicas e laudos de engenharia elétrica",
+    description:
+      "Atuação direta como perito e assistente técnico para processos judiciais, condomínios, empresas e seguradoras. O foco é apurar causas técnicas com medições de campo e documentação normativa clara.",
+    deliverables: [
+      "Perícia judicial e assistência técnica em engenharia elétrica",
+      "Laudos de conformidade (NBR 5410, SPDA e subestações)",
+      "Análise de qualidade de energia em quadros gerais (QGB)",
+      "Vistorias técnicas para liberação de carregadores em condomínios",
+    ],
+    actionLabel: "Solicitar laudo ou perícia",
+    actionTrack: "laudo_pericia",
+  },
+  {
+    id: "projetos",
+    code: "02",
+    title: "Consultoria, projetos e implantação em campo",
+    description:
+      "Condução técnica de obras elétricas de baixa e média tensão, usinas solares, automação industrial com CLP e estações de recarga AC/DC. A experiência acumulada em 7 anos na Energisa e 5 anos na indústria orienta cada especificação.",
+    deliverables: [
+      "Subestações, aumento de carga e adequação de entrada",
+      "Projetos e comissionamento de sistemas solares fotovoltaicos",
+      "Automação industrial, painéis elétricos e controle de processos",
+      "Implantação de carregadores veiculares rápidos (até 120 kW e 240 kW)",
+    ],
+    actionLabel: "Orçar projeto ou consultoria",
+    actionTrack: "eletrico_solar",
+  },
+  {
+    id: "formacao",
+    code: "03",
+    title: "Formação prática e extensão universitária",
+    description:
+      "Transferência de conhecimento técnico para eletricistas, técnicos e integradores que querem atuar com segurança em instalações elétricas modernas, comissionamento e mobilidade elétrica.",
+    deliverables: [
+      "Programa de Extensão de Montadores e Carregadores Veiculares Elétricos (UniFuturo)",
+      "Imersões práticas de comissionamento em BT, fotovoltaico, BESS e eletromobilidade",
+      "Palestras e treinamentos técnicos em escolas e eventos do setor (Grau Técnico, ABGD)",
+      "Padronização de procedimentos para equipes de campo",
+    ],
+    actionLabel: "Ver curso de extensão na UniFuturo",
+    externalUrl: UNIFUTURO_COURSE_URL,
+  },
+];
+
+export interface GalleryProject {
+  id: string;
+  image: string;
+  alt: string;
+  category: string;
+  location: string;
+  title: string;
+  caption: string;
+  featured?: boolean;
+}
+
+export const GALLERY_PROJECTS: GalleryProject[] = [
+  {
+    id: "el-viso",
+    image: "/images/eletroposto-el-viso.jpg",
+    alt: "Eletroposto 24h no Condomínio El Viso em Aracaju com carregador rápido DC 60 kW e AC 7 kW",
+    category: "Eletromobilidade",
+    location: "Aracaju / SE",
+    title: "Eletroposto Condomínio El Viso (DC 60 kW + AC 7 kW)",
+    caption:
+      "Duas vagas sinalizadas para recarga 24h com carregador rápido DC de 60 kW e carregador AC de 7 kW. Obra executada em parceria entre RJ Soluções e TCharge.",
+    featured: true,
+  },
+  {
+    id: "carregador-120kw",
+    image: "/images/eletroposto-120kw-pe.jpg",
+    alt: "Eng. Rogério Batista ao lado de carregador rápido TCharge de 120 kW em Pernambuco",
+    category: "Recarga rápida",
+    location: "Pernambuco",
+    title: "Implantação de carregador rápido 120 kW",
+    caption:
+      "Comissionamento e entrega de estação rápida TCharge+ de até 120 kW em pátio comercial no Nordeste.",
+  },
+  {
+    id: "imersao-comissionamento",
+    image: "/images/imersao-comissionamento.jpg",
+    alt: "Turma da 1ª Imersão de Comissionamento em Baixa Tensão, Fotovoltaico, BESS e Eletromobilidade em Aracaju",
+    category: "Capacitação",
+    location: "Aracaju / SE",
+    title: "1ª Imersão de Comissionamento (BT, FV, BESS e Eletromobilidade)",
+    caption:
+      "Treinamento prático em sala e bancada com instrumentos de medição, certificação técnica e foco em segurança de campo.",
+  },
+  {
+    id: "solar-inacio-barbosa",
+    image: "/images/solar-inacio-barbosa.jpg",
+    alt: "Vista aérea de instalação solar fotovoltaica de 4,96 kWp no bairro Inácio Barbosa em Aracaju",
+    category: "Energia Solar",
+    location: "Inácio Barbosa, Aracaju / SE",
+    title: "Usina fotovoltaica residencial de 4,96 kWp",
+    caption:
+      "Oito módulos de 620 Wp com microinversor Hoymiles instalados sobre telhado cerâmico pela equipe da RJ Soluções.",
+  },
+  {
+    id: "qgb-qualidade",
+    image: "/images/obra-qgb-qualidade.jpg",
+    alt: "Quadro Geral de Baixa Tensão aberto com analisador de qualidade de energia instalado",
+    category: "Diagnóstico elétrico",
+    location: "Sergipe",
+    title: "Análise de qualidade de energia em QGB",
+    caption:
+      "Instrumentação em barramento trifásico para apurar oscilações, sobrecarga e balanço de fases em quadros gerais.",
+  },
+  {
+    id: "ufpb-cear",
+    image: "/images/ufpb-cear.jpg",
+    alt: "Eng. Rogério Batista no Centro de Energias Alternativas e Renováveis da UFPB",
+    category: "Pesquisa e parceria",
+    location: "João Pessoa / PB",
+    title: "Intercâmbio técnico no CEAR / UFPB",
+    caption:
+      "Conexão com o Centro de Energias Alternativas e Renováveis da UFPB em projetos ligados à gestão dinâmica de carga e transição energética.",
+  },
+];
+
+export interface CareerEntry {
+  period: string;
+  role: string;
+  organization: string;
+  location: string;
+  summary: string;
+}
+
+export const CAREER_TIMELINE: CareerEntry[] = [
+  {
+    period: "2021 até hoje",
+    role: "Fundador e Engenheiro Eletricista",
+    organization: "R&J Engenharia e Automação (RJ Soluções)",
+    location: "Aracaju / SE",
+    summary:
+      "Fundada em julho de 2021 com Jéssica Santos Silva Batista. Conduz projetos elétricos, consultorias, usinas solares, automação, laudos e engenharia de eletropostos em cinco estados do Nordeste.",
+  },
+  {
+    period: "2015 a 2022 (7 anos)",
+    role: "Técnico em Automação e Telecomunicações (I e II)",
+    organization: "Energisa",
+    location: "Sergipe, Acre e Rondônia",
+    summary:
+      "Atuação na automação da rede de distribuição de média tensão: configuração de proteção, lógicas e comissionamento de religadores Schneider, NOJA Power, Tavrida, Eaton, Arteche, reguladores e bancos de capacitores.",
+  },
+  {
+    period: "2010 a 2015 (5 anos)",
+    role: "Eletricista Especializado a Técnico Eletrônico III (Instrumentação e Automação)",
+    organization: "Santista S.A.",
+    location: "Nossa Senhora do Socorro / SE",
+    summary:
+      "Manutenção de subestações e máquinas industriais, calibração de instrumentação, programação de CLP e IHM Siemens, supervisórios Elipse SCADA/E3, upgrades e adequações à NR-12.",
+  },
+  {
+    period: "2005 a 2010",
+    role: "Eletricista Industrial e Montador",
+    organization: "Soservi, Ebone Porto Climatizadores e RBJ Manutenção",
+    location: "Aracaju / SE e Alagoas",
+    summary:
+      "Base prática em campo com montagem de quadros de comando, eletrocalhas, entradas de energia prediais, sistemas de CFTV e manutenção elétrica industrial.",
+  },
+];
+
+export const EDUCATION_ITEMS = [
+  {
+    period: "2018 a 2022",
+    course: "Bacharelado em Engenharia Elétrica",
+    school: "UNINASSAU",
+  },
+  {
+    period: "2015 a 2016",
+    course: "Especialização Técnica em Instrumentação e Controle",
+    school: "SENAI",
+  },
+  {
+    period: "2008 a 2010",
+    course: "Técnico em Eletrotécnica",
+    school: "Colégio Técnico Henrique Hennry",
+  },
+];
+
+export const CERTIFICATIONS_AND_HIGHLIGHTS = [
+  "Gestão de Equipes (Faculdade Estácio)",
+  "Liderança e Gestão de Pessoas (FGV Online e Udemy)",
+  "Programação de CLP Siemens S7-1200 e Automação Industrial (SENAI)",
+  "Prêmio Oxente Sergipe 2023 (destaque profissional e empresarial)",
+  "Presença técnica na Intersolar South America e Fórum Potiguar de Energias Renováveis",
+];
+
 export interface VerticalItem {
   id: string;
   name: string;
@@ -25,26 +240,26 @@ export const VERTICALS: VerticalItem[] = [
     id: "rj-solucoes",
     name: "RJ Soluções",
     handle: "@rjsolucoes_",
-    role: "Engenharia elétrica, subestações e energia solar",
+    role: "Engenharia elétrica, subestações, solar e automação",
     coverage: "SE, BA, AL, PE e PB",
     defaultTrack: "eletrico_solar",
     summary:
-      "Atua há mais de 15 anos com projetos e execuções elétricas em casas, comércios e indústrias. Faz desde a adequação de entrada de energia e subestação até usinas solares e automação.",
+      "Empresa fundada pelo Eng. Rogério Batista com foco em engenharia elétrica, projetos, subestações, energia solar e automação. Atende obras residenciais, comerciais e industriais em cinco estados do Nordeste.",
     services: [
       "Projetos e instalações elétricas residenciais, comerciais e industriais",
-      "Subestações e aumento de carga junto à concessionária",
-      "Sistemas fotovoltaicos e automação elétrica",
-      "Suporte de engenharia para implantação de eletropostos",
+      "Subestações, análise de qualidade de energia e aumento de carga",
+      "Usinas de energia solar fotovoltaica e O&M preventivo",
+      "Engenharia elétrica para implantação de eletropostos",
     ],
     facts: [
-      "Mais de 15 anos de obra elétrica em campo",
-      "Atendimento em cinco estados do Nordeste (SE, BA, AL, PE e PB)",
-      "Assina a engenharia elétrica das instalações do Eletroposto Padrão",
+      "Mais de 15 anos de experiência técnica acumulada em campo",
+      "Atuação em Sergipe, Bahia, Alagoas, Pernambuco e Paraíba",
+      "Responsável técnica pelas obras do Eletroposto Padrão",
     ],
-    officialUrl: "https://linktr.ee/rjsolucoes_",
-    officialLabel: "Abrir canais da RJ Soluções",
-    secondaryUrl: "https://rjsolucoesbr.com.br",
-    secondaryLabel: "rjsolucoesbr.com.br",
+    officialUrl: "https://rjsolucoesbr.com.br",
+    officialLabel: "Abrir site rjsolucoesbr.com.br",
+    secondaryUrl: "https://linktr.ee/rjsolucoes_",
+    secondaryLabel: "linktr.ee/rjsolucoes_",
   },
   {
     id: "mea-solutions",
@@ -54,7 +269,7 @@ export const VERTICALS: VerticalItem[] = [
     coverage: "Jabotiana, Aracaju/SE (todo Sergipe)",
     defaultTrack: "eletrico_solar",
     summary:
-      "Dimensiona o sistema solar a partir da fatura real da Energisa, sem tabela pronta. A mesma equipe própria que instala os painéis também executa cabeamento de rede, câmeras de segurança e controle de acesso.",
+      "Dimensiona o sistema solar a partir da fatura real da Energisa, sem tabela genérica. A mesma equipe própria que instala os painéis também executa cabeamento de rede, câmeras de segurança e controle de acesso.",
     services: [
       "Projeto, homologação na Energisa e instalação de energia solar",
       "Redes estruturadas, racks, cabeamento e Wi-Fi corporativo",
@@ -67,7 +282,7 @@ export const VERTICALS: VerticalItem[] = [
       "Parcelamento em até 18x no cartão ou financiamento Banco BV em até 72x",
     ],
     officialUrl: "https://www.measolutions.com.br/",
-    officialLabel: "Abrir site da m&a solutions",
+    officialLabel: "Abrir site measolutions.com.br",
     secondaryUrl: "https://beacons.ai/measolutions",
     secondaryLabel: "beacons.ai/measolutions",
   },
@@ -79,44 +294,45 @@ export const VERTICALS: VerticalItem[] = [
     coverage: "Operação no Brasil",
     defaultTrack: "eletroposto_tcharge",
     summary:
-      "Reúne a venda de carregadores veiculares, o aplicativo Tcharge+ para motoristas encontrarem pontos de recarga e o modelo de franquia para quem quer montar e rentabilizar um eletroposto próprio.",
+      "Reúne venda de carregadores veiculares, aplicativo Tcharge+ para motoristas encontrarem estações e modelo de franquia para estabelecimentos e investidores montarem seu próprio eletroposto.",
     services: [
       "Franquia de eletroposto comercial TCharge",
-      "Venda de carregadores veiculares pela loja oficial",
-      "Aplicativo Tcharge+ disponível na Google Play e na App Store",
-      "Implantação de estações em pontos comerciais e corredores urbanos",
+      "Venda de carregadores veiculares AC e DC rápidos",
+      "Aplicativo Tcharge+ (Google Play e App Store) e sistema Maestro",
+      "Expansão de pontos de recarga em condomínios, hotéis e comércios",
     ],
     facts: [
-      "Equipamentos utilizados nas obras do Eletroposto Padrão",
-      "Gestão de recarga e mapa de estações pelo App Tcharge+",
-      "Modelo aberto para estabelecimentos comerciais e investidores",
+      "Equipamentos usados nas instalações do Eletroposto Padrão e RJ Soluções",
+      "Gestão dinâmica de carga Maestro desenvolvida com CEAR, UFPB e EMBRAPII",
+      "Modelo pronto para rentabilização de vagas comerciais",
     ],
     officialUrl: "https://tcharge.com.br/links/",
-    officialLabel: "Abrir links da TCharge",
+    officialLabel: "Abrir canais tcharge.com.br/links",
   },
   {
     id: "eletroposto-padrao",
     name: "Eletroposto Padrão",
     handle: "@eletroposto.padrao",
-    role: "Implantação de eletropostos e curso de extensão",
+    role: "Implantação de eletropostos e extensão UniFuturo",
     coverage: "Aracaju/SE e capacitação nacional",
     defaultTrack: "curso_montador",
     summary:
-      "Executa a instalação completa de pontos de recarga combinando os equipamentos da TCharge com a engenharia da RJ Soluções. Também conduz o programa de extensão universitária na UniFuturo para formar montadores.",
+      "Executa a implantação completa de eletropostos combinando equipamentos TCharge e engenharia da RJ Soluções, além de conduzir o programa de extensão universitária na UniFuturo para formar montadores.",
     services: [
-      "Instalação de eletropostos em condomínios, lojas e restaurantes",
+      "Implantação de eletropostos em condomínios, lojas e restaurantes",
       "Adequação do quadro elétrico e medição para vagas de recarga",
-      "Programa de Extensão de Montadores de Carregadores Veiculares (UniFuturo)",
-      "Apoio executivo na estruturação jurídica e de investimentos do ponto",
+      "Programa de Extensão de Montadores e Carregadores Veiculares (UniFuturo)",
+      "Apoio executivo na estruturação jurídica e de investimentos",
     ],
     facts: [
-      "Obras executadas no Cond. Groelândia, B&M, Les Alphes e China In Box",
-      "Hardware TCharge instalado com responsabilidade técnica da RJ Soluções",
-      "Formação prática de extensão universitária para eletricistas e integradores",
+      "Obras executadas no Cond. Groelândia, B&M, Les Alphes, China In Box e Evovoltz",
+      "Equipamentos TCharge instalados com engenharia da RJ Soluções",
+      "Formação de extensão universitária para eletricistas e integradores",
     ],
-    officialUrl:
-      "https://unifuturo.edu.br/curso-extensao-programa-de-montadores-e-carregadores-veiculares-eletricos",
-    officialLabel: "Ver curso de extensão UniFuturo",
+    officialUrl: "https://eletroposto-padrao.vercel.app",
+    officialLabel: "Abrir portal Eletroposto Padrão",
+    secondaryUrl: UNIFUTURO_COURSE_URL,
+    secondaryLabel: "Curso de Extensão UniFuturo",
   },
 ];
 
@@ -288,7 +504,8 @@ export const DEMO_PRESETS: DemoPreset[] = [
     region: "Aracaju / SE",
     need: "Reduzir a conta de luz com energia solar",
     contactName: "Carlos Eduardo (Clínica Jardins)",
-    extraNote: "Conta Energisa em torno de R$ 4.800/mês e 12 vagas no estacionamento.",
+    extraNote:
+      "Conta Energisa em torno de R$ 4.800/mês e 12 vagas no estacionamento.",
   },
   {
     label: "Síndico na Atalaia (Eletroposto)",
@@ -297,7 +514,8 @@ export const DEMO_PRESETS: DemoPreset[] = [
     region: "Aracaju / SE",
     need: "Instalar carregadores em condomínio com medição individual",
     contactName: "Marina Costa (Cond. Atalaia)",
-    extraNote: "Quatro moradores já têm carro elétrico ou híbrido e pediram estudo de carga.",
+    extraNote:
+      "Quatro moradores já têm carro elétrico ou híbrido e pediram estudo de carga.",
   },
   {
     label: "Galpão na BA (Subestação / Laudo)",

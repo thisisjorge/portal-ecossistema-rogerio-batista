@@ -25,9 +25,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Eng. Rogério Batista | Engenharia Elétrica, Solar e Mobilidade",
+  title: "Eng. Rogério Batista de Jesus | Engenharia Elétrica, Perícias e Mobilidade",
   description:
-    "Projetos elétricos, energia solar, perícias, infraestrutura de TI e carregadores veiculares em Aracaju, Sergipe e Nordeste.",
+    "Site oficial do Eng. Rogério Batista de Jesus. Engenharia elétrica, perícias técnicas, energia solar, automação e carregadores veiculares em Aracaju/SE, Nordeste e Brasil.",
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
     shortcut: [{ url: "/icon.svg", type: "image/svg+xml" }],

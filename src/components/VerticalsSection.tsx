@@ -20,24 +20,23 @@ export function VerticalsSection({
   return (
     <section
       id="empresas"
-      className="bg-superficie py-16 sm:py-20 lg:py-28"
+      className="bg-superficie py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        {/* Moldura padrão do capítulo */}
         <div className="max-w-2xl">
-          <p className="rotulo text-marca">As quatro empresas</p>
+          <p className="rotulo text-marca">Diretório oficial</p>
           <h2 className="mt-2 font-display text-3xl font-bold text-tinta sm:text-4xl">
-            Cada frente cuida de uma parte da obra<span className="text-marca">.</span>
+            As quatro empresas ligadas à operação
+            <span className="text-marca">.</span>
           </h2>
           <p className="mt-3 text-base text-tinta-2">
-            Selecione uma empresa no índice para ver o que ela faz, onde atende
-            e abrir o pedido direto para a equipe responsável.
+            Escolha uma empresa para consultar o escopo, acessar o site oficial
+            ou iniciar o atendimento direto para essa frente.
           </p>
         </div>
 
-        {/* Estrutura dominante: Prontuário / Índice assimétrico 4/8 */}
+        {/* Estrutura dominante: Índice lateral + Ficha técnica aberta (4/8) */}
         <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
-          {/* Índice lateral (4 colunas) */}
           <div
             role="tablist"
             aria-label="Empresas do grupo"
@@ -82,7 +81,6 @@ export function VerticalsSection({
             })}
           </div>
 
-          {/* Ficha técnica aberta (8 colunas) */}
           <div className="rounded-[var(--r-bloco)] border border-linha-forte bg-fundo p-6 sm:p-8 lg:col-span-8">
             <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-linha pb-5">
               <div>
@@ -104,7 +102,7 @@ export function VerticalsSection({
 
             <div className="mt-8 grid grid-cols-1 gap-8 border-t border-linha pt-6 sm:grid-cols-2">
               <div>
-                <h4 className="rotulo text-tinta-3">O que executa</h4>
+                <h4 className="rotulo text-tinta-3">Serviços principais</h4>
                 <ul className="mt-3 space-y-2.5 text-sm leading-relaxed text-tinta-2">
                   {active.services.map((service) => (
                     <li key={service} className="flex items-start gap-2.5">
@@ -134,24 +132,15 @@ export function VerticalsSection({
               </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-4 border-t border-linha pt-6">
-              <button
-                type="button"
-                onClick={() => onStartVerticalTriage(active.defaultTrack)}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-controle)] bg-acao px-5 text-sm font-semibold text-acao-texto transition-colors duration-150 hover:bg-acao-forte cursor-pointer"
-              >
-                Solicitar orçamento na {active.name}
-                <ArrowRight className="h-4 w-4 text-marca-clara" />
-              </button>
-
+            <div className="mt-8 flex flex-wrap items-center gap-3.5 border-t border-linha pt-6">
               <a
                 href={active.officialUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--r-controle)] border border-linha-forte bg-superficie px-4 text-sm font-medium text-tinta transition-colors duration-150 hover:border-tinta"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-controle)] bg-acao px-5 text-sm font-semibold text-acao-texto transition-colors duration-150 hover:bg-acao-forte"
               >
                 {active.officialLabel}
-                <ArrowUpRight className="h-4 w-4 text-tinta-3" />
+                <ArrowUpRight className="h-4 w-4 text-marca-clara" />
               </a>
 
               {active.secondaryUrl && (
@@ -159,12 +148,21 @@ export function VerticalsSection({
                   href={active.secondaryUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-[44px] items-center gap-1 font-mono text-xs text-tinta-3 underline-offset-4 hover:text-tinta hover:underline"
+                  className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[var(--r-controle)] border border-linha-forte bg-superficie px-4 text-sm font-medium text-tinta transition-colors duration-150 hover:border-tinta"
                 >
                   {active.secondaryLabel}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <ArrowUpRight className="h-4 w-4 text-tinta-3" />
                 </a>
               )}
+
+              <button
+                type="button"
+                onClick={() => onStartVerticalTriage(active.defaultTrack)}
+                className="inline-flex min-h-[44px] items-center gap-1.5 px-2 text-sm font-semibold text-marca underline-offset-4 hover:underline cursor-pointer"
+              >
+                Pedir orçamento
+                <ArrowRight className="h-4 w-4" />
+              </button>
             </div>
           </div>
         </div>

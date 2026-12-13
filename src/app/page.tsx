@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { Navbar, type ViewMode } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
+import { PersonalPillarsSection } from "@/components/PersonalPillarsSection";
+import { PortfolioTrajectorySection } from "@/components/PortfolioTrajectorySection";
 import { VerticalsSection } from "@/components/VerticalsSection";
 import { TriageSimulator } from "@/components/TriageSimulator";
 import { SynergySection } from "@/components/SynergySection";
@@ -24,16 +26,7 @@ export default function Home() {
     }
   };
 
-  const handleHeroSelectVertical = (
-    verticalId: string,
-    track: TriageTrackId
-  ) => {
-    setActiveVerticalId(verticalId);
-    setSelectedTrack(track);
-    scrollToElement("empresas");
-  };
-
-  const handleStartVerticalTriage = (track: TriageTrackId) => {
+  const handleStartTrackTriage = (track: TriageTrackId) => {
     setSelectedTrack(track);
     scrollToElement("triagem");
   };
@@ -48,13 +41,14 @@ export default function Home() {
       <main className="flex-1">
         <HeroSection
           viewMode={viewMode}
-          onSelectVertical={handleHeroSelectVertical}
           onStartTriage={() => scrollToElement("triagem")}
         />
+        <PersonalPillarsSection onSelectTrack={handleStartTrackTriage} />
+        <PortfolioTrajectorySection />
         <VerticalsSection
           activeVerticalId={activeVerticalId}
           onChangeVertical={setActiveVerticalId}
-          onStartVerticalTriage={handleStartVerticalTriage}
+          onStartVerticalTriage={handleStartTrackTriage}
         />
         <TriageSimulator
           viewMode={viewMode}

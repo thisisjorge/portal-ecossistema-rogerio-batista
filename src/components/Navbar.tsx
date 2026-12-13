@@ -21,11 +21,23 @@ export function Navbar({
             Eng. Rogério Batista<span className="text-marca">.</span>
           </span>
           <span className="hidden truncate text-xs text-tinta-3 sm:block">
-            Engenheiro Eletricista e Perito · Aracaju/SE
+            Engenharia Elétrica, Perícias e Mobilidade
           </span>
         </a>
 
-        <nav className="hidden items-center gap-7 text-sm font-medium text-tinta-2 lg:flex">
+        <nav className="hidden items-center gap-6 text-sm font-medium text-tinta-2 lg:flex">
+          <a
+            href="#atuacao"
+            className="transition-colors duration-150 hover:text-tinta"
+          >
+            Atuação
+          </a>
+          <a
+            href="#trajetoria"
+            className="transition-colors duration-150 hover:text-tinta"
+          >
+            Trajetória
+          </a>
           <a
             href="#empresas"
             className="transition-colors duration-150 hover:text-tinta"
@@ -36,7 +48,7 @@ export function Navbar({
             href="#triagem"
             className="transition-colors duration-150 hover:text-tinta"
           >
-            {viewMode === "cliente" ? "Orçamento" : "Triagem"}
+            {viewMode === "cliente" ? "Atendimento" : "Triagem"}
           </a>
           {viewMode === "equipe" && (
             <a
@@ -48,7 +60,7 @@ export function Navbar({
           )}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <div
             role="group"
             aria-label="Alternar modo de visualização"
@@ -85,7 +97,7 @@ export function Navbar({
             onClick={onStartTriage}
             className="hidden min-h-[40px] items-center rounded-[var(--r-controle)] bg-acao px-4 text-sm font-semibold text-acao-texto transition-colors duration-150 hover:bg-acao-forte sm:inline-flex cursor-pointer"
           >
-            {viewMode === "cliente" ? "Pedir orçamento" : "Abrir triagem"}
+            {viewMode === "cliente" ? "Falar agora" : "Triagem"}
           </button>
         </div>
       </div>

@@ -1,41 +1,57 @@
 "use client";
 
+import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import { VERTICALS, type TriageTrackId } from "@/data/ecosystem";
+import {
+  PERSONAL_CREDENTIALS,
+  LINKEDIN_URL,
+} from "@/data/ecosystem";
 import type { ViewMode } from "@/components/Navbar";
 
 interface HeroSectionProps {
   viewMode: ViewMode;
-  onSelectVertical: (verticalId: string, track: TriageTrackId) => void;
   onStartTriage: () => void;
 }
 
 export function HeroSection({
   viewMode,
-  onSelectVertical,
   onStartTriage,
 }: HeroSectionProps) {
   return (
-    <section id="topo" className="bg-fundo pt-12 sm:pt-16 lg:pt-24">
+    <section id="topo" className="bg-fundo pt-10 sm:pt-14 lg:pt-20">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Coluna principal (8/12): manchete forte, uma linha de apoio, um CTA dominante */}
-          <div className="lg:col-span-8">
+        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          {/* Coluna esquerda (7/12): Autoridade técnica pessoal */}
+          <div className="lg:col-span-7">
             <p className="rotulo text-marca">
-              Aracaju, Sergipe e Nordeste
+              Aracaju, Sergipe · Atuação em SE, BA, AL, PE, PB e Brasil
             </p>
 
-            <h1 className="mt-4 font-display text-4xl font-bold text-tinta sm:text-5xl lg:text-[3.5rem]">
-              Engenharia elétrica, energia solar e recarga veicular com a mesma
-              equipe em campo<span className="text-marca">.</span>
+            <h1 className="mt-3 font-display text-4xl font-bold text-tinta sm:text-5xl lg:text-[3.35rem]">
+              Eng. Rogério Batista de Jesus
+              <span className="text-marca">.</span>
             </h1>
 
-            <p className="mt-6 max-w-[58ch] text-base leading-relaxed text-tinta-2 sm:text-lg">
-              O Eng. Rogério Batista coordena quatro frentes especializadas em
-              projetos elétricos, geração solar, infraestrutura de TI, perícias
-              e eletropostos. Escolha o que você precisa e envie os dados
-              iniciais direto para quem executa a obra.
+            <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-tinta-2 sm:text-lg">
+              Mais de 15 anos em engenharia elétrica, automação de redes de
+              distribuição, manutenção industrial, energia solar e recarga
+              veicular. Fundador da R&amp;J Engenharia e Automação, com sete
+              anos de campo na Energisa e cinco anos na indústria pela Santista
+              S.A.
             </p>
+
+            {/* Formação e títulos confirmados no LinkedIn */}
+            <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-2 border-y border-linha py-4 text-sm text-tinta sm:grid-cols-2">
+              {PERSONAL_CREDENTIALS.map((cred) => (
+                <li key={cred} className="flex items-start gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-marca"
+                  />
+                  <span>{cred}</span>
+                </li>
+              ))}
+            </ul>
 
             <div className="mt-8 flex flex-wrap items-center gap-5">
               <button
@@ -44,82 +60,85 @@ export function HeroSection({
                 className="inline-flex min-h-[48px] items-center gap-2 rounded-[var(--r-controle)] bg-acao px-6 text-base font-semibold text-acao-texto transition-colors duration-150 hover:bg-acao-forte cursor-pointer"
               >
                 {viewMode === "cliente"
-                  ? "Solicitar orçamento agora"
+                  ? "Solicitar atendimento técnico"
                   : "Abrir simulador de triagem"}
                 <ArrowUpRight className="h-4 w-4 text-marca-clara" />
               </button>
 
               <a
-                href="#empresas"
+                href="#trajetoria"
                 className="inline-flex min-h-[44px] items-center text-sm font-semibold text-tinta underline decoration-linha-forte underline-offset-4 transition-colors duration-150 hover:decoration-marca"
               >
-                Ver as 4 frentes de atuação
+                Ver obras e trajetória
               </a>
             </div>
           </div>
 
-          {/* Coluna lateral (4/12): ficha factual direta e índice simples */}
-          <aside className="border-t border-linha pt-6 lg:col-span-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
-            <div className="flex items-baseline gap-3">
-              <span className="num font-display text-5xl font-bold text-tinta">
-                15+
-              </span>
-              <span className="text-sm leading-snug text-tinta-2">
-                anos em engenharia elétrica, subestações e perícias
-              </span>
-            </div>
-
-            <div className="mt-5 border-t border-linha pt-4">
-              <p className="rotulo text-tinta-3">Área atendida</p>
-              <p className="mt-1 font-mono text-sm font-medium text-tinta">
-                SE · BA · AL · PE · PB · Brasil
-              </p>
-            </div>
-
-            <div className="mt-6 border-t border-linha pt-4">
-              <p className="rotulo text-tinta-3">Acesso por frente</p>
-              <ul className="mt-2 divide-y divide-linha">
-                {VERTICALS.map((item) => (
-                  <li key={item.id}>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        onSelectVertical(item.id, item.defaultTrack)
-                      }
-                      className="group flex min-h-[44px] w-full items-center justify-between gap-2 py-2.5 text-left transition-colors duration-150 hover:text-marca cursor-pointer"
-                    >
-                      <span className="font-display text-sm font-semibold text-tinta group-hover:text-marca">
-                        {item.name}
-                      </span>
-                      <span className="font-mono text-xs text-tinta-3">
-                        {item.handle}
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </aside>
+          {/* Coluna direita (5/12): Retrato oficial local do LinkedIn */}
+          <div className="lg:col-span-5">
+            <figure className="overflow-hidden rounded-[var(--r-bloco)] border border-linha-forte bg-superficie">
+              <div className="relative aspect-[4/4] w-full bg-rebaixo">
+                <Image
+                  src="/images/rogerio-perfil.jpg"
+                  alt="Retrato oficial do Eng. Rogério Batista de Jesus"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 440px"
+                  className="object-cover object-top"
+                />
+              </div>
+              <figcaption className="flex items-center justify-between gap-3 border-t border-linha px-4 py-3.5 text-xs">
+                <div>
+                  <span className="block font-display text-sm font-bold text-tinta">
+                    Rogério Batista de Jesus
+                  </span>
+                  <span className="text-tinta-3">
+                    Engenheiro Eletricista · Perito · @eng.rogeriobatista
+                  </span>
+                </div>
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex shrink-0 items-center gap-1 font-mono font-medium text-marca underline-offset-4 hover:underline"
+                >
+                  LinkedIn
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </div>
 
-      {/* Costura escura entre o Hero e o prontuário das empresas */}
-      <div className="mt-14 bg-escuro text-tinta-inversa lg:mt-20">
-        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-4 px-4 py-6 sm:flex-row sm:items-center sm:px-6 lg:px-8">
-          <p className="text-sm text-tinta-inversa-2">
-            Sede operacional em Aracaju/SE. Atendimento técnico direto para
-            empresas, condomínios, residências e escritórios jurídicos.
-          </p>
-          <a
-            href="https://www.linkedin.com/in/rogeriobatistadejesus"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex shrink-0 items-center gap-1.5 font-mono text-xs text-marca-clara underline-offset-4 hover:underline"
-          >
-            linkedin.com/in/rogeriobatistadejesus
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
-        </div>
+      {/* Costura escura com fatos reais da operação */}
+      <div className="mt-14 bg-escuro text-tinta-inversa lg:mt-16">
+        <dl className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 py-7 sm:grid-cols-3 sm:px-6 lg:px-8">
+          <div className="border-b border-linha-inversa pb-4 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-6">
+            <dt className="text-xs text-tinta-inversa-2">
+              Experiência em campo e projetos
+            </dt>
+            <dd className="num mt-1 font-display text-2xl font-bold text-tinta-inversa">
+              +15 anos
+            </dd>
+          </div>
+          <div className="border-b border-linha-inversa pb-4 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-6">
+            <dt className="text-xs text-tinta-inversa-2">
+              Atuação direta no Nordeste
+            </dt>
+            <dd className="mt-1 font-mono text-base font-medium text-marca-clara">
+              SE · BA · AL · PE · PB
+            </dd>
+          </div>
+          <div>
+            <dt className="text-xs text-tinta-inversa-2">
+              Frentes empresariais coordenadas
+            </dt>
+            <dd className="mt-1 text-sm font-medium text-tinta-inversa">
+              RJ Soluções, m&amp;a solutions, TCharge e Eletroposto Padrão
+            </dd>
+          </div>
+        </dl>
       </div>
     </section>
   );
