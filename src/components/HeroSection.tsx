@@ -2,10 +2,7 @@
 
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
-import {
-  PERSONAL_CREDENTIALS,
-  LINKEDIN_URL,
-} from "@/data/ecosystem";
+import { PERSONAL_CREDENTIALS, LINKEDIN_URL } from "@/data/ecosystem";
 import type { ViewMode } from "@/components/Navbar";
 
 interface HeroSectionProps {
@@ -13,26 +10,44 @@ interface HeroSectionProps {
   onStartTriage: () => void;
 }
 
-export function HeroSection({
-  viewMode,
-  onStartTriage,
-}: HeroSectionProps) {
+const TECHNICAL_METRICS = [
+  { value: "15+", label: "Anos em campo e projetos" },
+  { value: "60 a 240 kW", label: "Recarga DC implantada" },
+  { value: "7 anos", label: "Automação de rede Energisa" },
+  { value: "5 estados", label: "SE · BA · AL · PE · PB" },
+];
+
+export function HeroSection({ viewMode, onStartTriage }: HeroSectionProps) {
   return (
-    <section id="topo" className="bg-fundo pt-10 sm:pt-14 lg:pt-20">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
+    <section id="topo" className="relative bg-escuro text-tinta-inversa">
+      {/* Fotografia real de campo (Eletroposto 60 kW) com scrim editorial escuro (ref: NEI / Kempower) */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <Image
+          src="/images/eletroposto-el-viso.jpg"
+          alt=""
+          aria-hidden="true"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center opacity-18"
+        />
+        <div className="absolute inset-0 bg-escuro/82" />
+      </div>
+
+      <div className="relative mx-auto max-w-6xl px-4 pt-12 pb-14 sm:px-6 sm:pt-16 lg:px-8 lg:pt-20 lg:pb-16">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Coluna esquerda (7/12): Autoridade técnica pessoal */}
           <div className="lg:col-span-7">
-            <p className="rotulo text-marca">
-              Aracaju, Sergipe · Atuação em SE, BA, AL, PE, PB e Brasil
+            <p className="rotulo text-marca-clara">
+              Aracaju, Sergipe · SE, BA, AL, PE, PB e Brasil
             </p>
 
-            <h1 className="mt-3 font-display text-4xl font-bold text-tinta sm:text-5xl lg:text-[3.35rem]">
+            <h1 className="mt-3 font-display text-4xl font-bold text-tinta-inversa sm:text-5xl lg:text-[3.4rem]">
               Eng. Rogério Batista de Jesus
-              <span className="text-marca">.</span>
+              <span className="text-marca-clara">.</span>
             </h1>
 
-            <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-tinta-2 sm:text-lg">
+            <p className="mt-5 max-w-[56ch] text-base leading-relaxed text-tinta-inversa-2 sm:text-lg">
               Mais de 15 anos em engenharia elétrica, automação de redes de
               distribuição, manutenção industrial, energia solar e recarga
               veicular. Fundador da R&amp;J Engenharia e Automação, com sete
@@ -40,43 +55,44 @@ export function HeroSection({
               S.A.
             </p>
 
-            {/* Formação e títulos confirmados no LinkedIn */}
-            <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-2 border-y border-linha py-4 text-sm text-tinta sm:grid-cols-2">
+            {/* Formação confirmada no LinkedIn */}
+            <ul className="mt-6 grid grid-cols-1 gap-x-6 gap-y-2 border-y border-linha-inversa py-4 text-sm text-tinta-inversa sm:grid-cols-2">
               {PERSONAL_CREDENTIALS.map((cred) => (
                 <li key={cred} className="flex items-start gap-2">
                   <span
                     aria-hidden="true"
-                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-marca"
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-marca-clara"
                   />
                   <span>{cred}</span>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-8 flex flex-wrap items-center gap-5">
+            {/* 2 CTAs objetivos: sólido + ghost (ref: NEI / SPAN) */}
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 onClick={onStartTriage}
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-[var(--r-controle)] bg-acao px-6 text-base font-semibold text-acao-texto touch-manipulation transition-[background-color,transform] duration-150 hover:bg-acao-forte active:scale-[0.97] cursor-pointer"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-[var(--r-controle)] bg-marca px-6 text-base font-semibold text-acao-texto touch-manipulation transition-[background-color,transform] duration-150 hover:bg-marca-clara hover:text-tinta active:scale-[0.97] cursor-pointer"
               >
                 {viewMode === "cliente"
                   ? "Solicitar atendimento técnico"
                   : "Abrir simulador de triagem"}
-                <ArrowUpRight className="h-4 w-4 text-marca-clara" />
+                <ArrowUpRight className="h-4 w-4" />
               </button>
 
               <a
                 href="#trajetoria"
-                className="inline-flex min-h-[44px] items-center text-sm font-semibold text-tinta underline decoration-linha-forte underline-offset-4 touch-manipulation transition-colors duration-150 hover:decoration-marca"
+                className="inline-flex min-h-[48px] items-center rounded-[var(--r-controle)] border border-linha-inversa bg-escuro-elevado px-5 text-sm font-semibold text-tinta-inversa touch-manipulation transition-[border-color,transform] duration-150 hover:border-marca-clara active:scale-[0.97]"
               >
                 Ver obras e trajetória
               </a>
             </div>
           </div>
 
-          {/* Coluna direita (5/12): Retrato oficial com raio concêntrico (20px outer / 8px pad / 12px inner) */}
+          {/* Coluna direita (5/12): Retrato oficial com bloco off-white de alto contraste (ref: Kempower) */}
           <div className="lg:col-span-5">
-            <figure className="rounded-[var(--r-outer)] border border-linha-forte bg-superficie p-2">
+            <figure className="rounded-[var(--r-outer)] border border-linha-inversa bg-superficie p-2 text-tinta">
               <div className="relative aspect-[4/4] w-full overflow-hidden rounded-[var(--r-inner)] bg-rebaixo">
                 <Image
                   src="/images/rogerio-perfil.jpg"
@@ -111,33 +127,19 @@ export function HeroSection({
         </div>
       </div>
 
-      {/* Costura escura com fatos reais da operação */}
-      <div className="mt-14 bg-escuro text-tinta-inversa lg:mt-16">
-        <dl className="mx-auto grid max-w-6xl grid-cols-1 gap-6 px-4 py-7 sm:grid-cols-3 sm:px-6 lg:px-8">
-          <div className="border-b border-linha-inversa pb-4 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-6">
-            <dt className="text-xs text-tinta-inversa-2">
-              Experiência em campo e projetos
-            </dt>
-            <dd className="num mt-1 font-display text-2xl font-bold text-tinta-inversa">
-              +15 anos
-            </dd>
-          </div>
-          <div className="border-b border-linha-inversa pb-4 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-6">
-            <dt className="text-xs text-tinta-inversa-2">
-              Atuação direta no Nordeste
-            </dt>
-            <dd className="mt-1 font-mono text-base font-medium text-marca-clara">
-              SE · BA · AL · PE · PB
-            </dd>
-          </div>
-          <div>
-            <dt className="text-xs text-tinta-inversa-2">
-              Frentes empresariais coordenadas
-            </dt>
-            <dd className="mt-1 text-sm font-medium text-tinta-inversa">
-              RJ Soluções, m&amp;a solutions, TCharge e Eletroposto Padrão
-            </dd>
-          </div>
+      {/* Faixa de KPIs técnicos crus em grid limpo (ref: Kempower / NEI) */}
+      <div className="relative border-t border-linha-inversa bg-escuro-elevado">
+        <dl className="mx-auto grid max-w-6xl grid-cols-2 divide-y divide-linha-inversa px-4 sm:px-6 lg:grid-cols-4 lg:divide-y-0 lg:divide-x lg:px-8">
+          {TECHNICAL_METRICS.map((metric) => (
+            <div key={metric.label} className="py-5 pr-4 lg:px-6 lg:first:pl-0">
+              <dd className="num font-display text-2xl font-bold text-tinta-inversa sm:text-3xl">
+                {metric.value}
+              </dd>
+              <dt className="mt-1 font-mono text-[11px] uppercase tracking-wider text-tinta-inversa-2">
+                {metric.label}
+              </dt>
+            </div>
+          ))}
         </dl>
       </div>
     </section>
