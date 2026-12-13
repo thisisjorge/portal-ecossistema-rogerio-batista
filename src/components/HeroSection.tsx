@@ -3,10 +3,8 @@
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { PERSONAL_CREDENTIALS, LINKEDIN_URL } from "@/data/ecosystem";
-import type { ViewMode } from "@/components/Navbar";
 
 interface HeroSectionProps {
-  viewMode: ViewMode;
   onStartTriage: () => void;
 }
 
@@ -17,7 +15,7 @@ const TECHNICAL_METRICS = [
   { value: "5 estados", label: "SE · BA · AL · PE · PB" },
 ];
 
-export function HeroSection({ viewMode, onStartTriage }: HeroSectionProps) {
+export function HeroSection({ onStartTriage }: HeroSectionProps) {
   return (
     <section id="topo" className="relative bg-escuro text-tinta-inversa">
       {/* Fotografia real de campo (Eletroposto 60 kW) com scrim editorial escuro (ref: NEI / Kempower) */}
@@ -75,9 +73,7 @@ export function HeroSection({ viewMode, onStartTriage }: HeroSectionProps) {
                 onClick={onStartTriage}
                 className="inline-flex min-h-[48px] items-center gap-2 rounded-[var(--r-controle)] bg-marca px-6 text-base font-semibold text-acao-texto touch-manipulation transition-[background-color,transform] duration-150 hover:bg-marca-clara hover:text-tinta active:scale-[0.97] cursor-pointer"
               >
-                {viewMode === "cliente"
-                  ? "Solicitar atendimento técnico"
-                  : "Abrir simulador de triagem"}
+                Solicitar atendimento técnico
                 <ArrowUpRight className="h-4 w-4" />
               </button>
 

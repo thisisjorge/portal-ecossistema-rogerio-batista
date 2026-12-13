@@ -1,12 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 import { LINKEDIN_URL, UNIFUTURO_COURSE_URL } from "@/data/ecosystem";
-import type { ViewMode } from "@/components/Navbar";
 
-interface FooterProps {
-  viewMode: ViewMode;
-}
-
-export function Footer({ viewMode }: FooterProps) {
+export function Footer() {
   return (
     <footer className="bg-escuro py-12 text-tinta-inversa">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -72,9 +67,8 @@ export function Footer({ viewMode }: FooterProps) {
 
         <div className="mt-6 flex flex-col justify-between gap-2 text-xs text-tinta-inversa-2 sm:flex-row">
           <p>
-            {viewMode === "equipe"
-              ? "Modo Visão da Equipe ativo: inclui triagem CRM, cenários rápidos e painel de sinergia comercial."
-              : "Engenharia elétrica, perícias técnicas, energia solar e mobilidade elétrica."}
+            Engenharia elétrica, perícias técnicas, energia solar e mobilidade
+            elétrica.
           </p>
           <div className="flex items-center gap-4 font-mono">
             <a
