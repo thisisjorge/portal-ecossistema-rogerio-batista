@@ -26,18 +26,15 @@ export function PersonalPillarsSection({
           </p>
         </div>
 
-        {/* Estrutura dominante: Livro técnico de 3 linhas horizontais (sem 3 cards iguais) */}
-        <ol className="mt-10 divide-y divide-linha border-y border-linha">
+        {/* Livro técnico de 3 frentes pessoais (sem numeração artificial 01/02/03) */}
+        <ul className="mt-10 divide-y divide-linha border-y border-linha">
           {PERSONAL_PILLARS.map((pillar) => (
             <li
               key={pillar.id}
               className="grid grid-cols-1 gap-6 py-8 lg:grid-cols-12 lg:gap-8"
             >
               <div className="lg:col-span-5">
-                <span className="font-mono text-xs font-semibold text-marca">
-                  {pillar.code}
-                </span>
-                <h3 className="mt-1.5 font-display text-2xl font-bold text-tinta">
+                <h3 className="font-display text-2xl font-bold text-tinta">
                   {pillar.title}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-tinta-2">
@@ -50,7 +47,7 @@ export function PersonalPillarsSection({
                       href={pillar.externalUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-controle)] bg-acao px-4 text-sm font-semibold text-acao-texto transition-colors duration-150 hover:bg-acao-forte"
+                      className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-controle)] bg-acao px-4 text-sm font-semibold text-acao-texto touch-manipulation transition-[background-color,transform] duration-150 hover:bg-acao-forte active:scale-[0.97]"
                     >
                       {pillar.actionLabel}
                       <ArrowUpRight className="h-4 w-4 text-marca-clara" />
@@ -60,7 +57,7 @@ export function PersonalPillarsSection({
                       <button
                         type="button"
                         onClick={() => onSelectTrack(pillar.actionTrack!)}
-                        className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-controle)] border border-linha-forte bg-fundo px-4 text-sm font-semibold text-tinta transition-colors duration-150 hover:border-tinta cursor-pointer"
+                        className="inline-flex min-h-[44px] items-center gap-2 rounded-[var(--r-controle)] border border-linha-forte bg-fundo px-4 text-sm font-semibold text-tinta touch-manipulation transition-[border-color,transform] duration-150 hover:border-tinta active:scale-[0.97] cursor-pointer"
                       >
                         {pillar.actionLabel}
                         <ArrowRight className="h-4 w-4 text-marca" />
@@ -76,7 +73,7 @@ export function PersonalPillarsSection({
                   {pillar.deliverables.map((item) => (
                     <li
                       key={item}
-                      className="rounded-[var(--r-controle)] border border-linha bg-fundo px-4 py-3 text-sm leading-snug text-tinta"
+                      className="rounded-[var(--r-inner)] border border-linha bg-fundo px-4 py-3 text-sm leading-snug text-tinta"
                     >
                       {item}
                     </li>
@@ -85,7 +82,7 @@ export function PersonalPillarsSection({
               </div>
             </li>
           ))}
-        </ol>
+        </ul>
       </div>
     </section>
   );

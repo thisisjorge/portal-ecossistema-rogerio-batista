@@ -326,7 +326,7 @@ export function TriageSimulator({
                     id="triage-region"
                     value={region}
                     onChange={(e) => setRegion(e.target.value)}
-                    className="mt-2 min-h-[44px] w-full rounded-[var(--r-controle)] border border-linha-forte bg-superficie px-3.5 text-sm text-tinta"
+                    className="mt-2 min-h-[44px] w-full rounded-[var(--r-controle)] border border-linha-forte bg-superficie px-3.5 text-base sm:text-sm text-tinta touch-manipulation"
                   >
                     {REGIONS.map((reg) => (
                       <option key={reg} value={reg}>
@@ -347,7 +347,7 @@ export function TriageSimulator({
                     id="triage-need"
                     value={activeNeed}
                     onChange={(e) => setNeed(e.target.value)}
-                    className="mt-2 min-h-[44px] w-full rounded-[var(--r-controle)] border border-linha-forte bg-superficie px-3.5 text-sm text-tinta"
+                    className="mt-2 min-h-[44px] w-full rounded-[var(--r-controle)] border border-linha-forte bg-superficie px-3.5 text-base sm:text-sm text-tinta touch-manipulation"
                   >
                     {trackConfig.needs.map((item) => (
                       <option key={item} value={item}>
@@ -372,7 +372,7 @@ export function TriageSimulator({
                     value={contactName}
                     onChange={(e) => setContactName(e.target.value)}
                     placeholder="Ex.: Carlos Eduardo / Clínica Jardins"
-                    className="mt-1.5 min-h-[44px] w-full rounded-[var(--r-controle)] border border-linha-forte bg-superficie px-3.5 text-sm text-tinta placeholder:text-tinta-3"
+                    className="mt-1.5 min-h-[44px] w-full rounded-[var(--r-controle)] border border-linha-forte bg-superficie px-3.5 text-base sm:text-sm text-tinta placeholder:text-tinta-3"
                   />
                 </div>
                 <div>
@@ -388,7 +388,7 @@ export function TriageSimulator({
                     value={extraNote}
                     onChange={(e) => setExtraNote(e.target.value)}
                     placeholder="Ex.: Fatura Energisa em torno de R$ 2.500"
-                    className="mt-1.5 min-h-[44px] w-full rounded-[var(--r-controle)] border border-linha-forte bg-superficie px-3.5 text-sm text-tinta placeholder:text-tinta-3"
+                    className="mt-1.5 min-h-[44px] w-full rounded-[var(--r-controle)] border border-linha-forte bg-superficie px-3.5 text-base sm:text-sm text-tinta placeholder:text-tinta-3"
                   />
                 </div>
               </div>
@@ -478,7 +478,7 @@ export function TriageSimulator({
                   href={whatsappUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[var(--r-controle)] bg-ok px-5 text-base font-semibold text-acao-texto transition-colors duration-150 hover:bg-ok-forte"
+                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[var(--r-controle)] bg-ok px-5 text-base font-semibold text-acao-texto touch-manipulation transition-[background-color,transform] duration-150 hover:bg-ok-forte active:scale-[0.97]"
                 >
                   <Send className="h-4 w-4" />
                   Solicitar orçamento no WhatsApp

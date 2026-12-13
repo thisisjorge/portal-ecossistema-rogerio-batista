@@ -45,11 +45,11 @@ export function PortfolioTrajectorySection() {
           </a>
         </div>
 
-        {/* Grade assimétrica de fotos reais */}
+        {/* Grade Bento assimétrica com raios concêntricos (20px outer / 8px padding / 12px inner) */}
         <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Foto principal em destaque (7 colunas) */}
-          <figure className="overflow-hidden rounded-[var(--r-bloco)] border border-linha-forte bg-superficie lg:col-span-7">
-            <div className="relative aspect-[16/11] w-full bg-rebaixo">
+          <figure className="rounded-[var(--r-outer)] border border-linha-forte bg-superficie p-2 lg:col-span-7">
+            <div className="relative aspect-[16/11] w-full overflow-hidden rounded-[var(--r-inner)] bg-rebaixo">
               <Image
                 src={featured.image}
                 alt={featured.alt}
@@ -58,7 +58,7 @@ export function PortfolioTrajectorySection() {
                 className="object-cover"
               />
             </div>
-            <figcaption className="p-5 sm:p-6">
+            <figcaption className="px-3 pt-4 pb-2 sm:px-4">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <span className="rotulo text-marca">{featured.category}</span>
                 <span className="font-mono text-tinta-3">
@@ -79,9 +79,9 @@ export function PortfolioTrajectorySection() {
             {secondary.slice(0, 2).map((item) => (
               <figure
                 key={item.id}
-                className="overflow-hidden rounded-[var(--r-bloco)] border border-linha bg-superficie"
+                className="rounded-[var(--r-outer)] border border-linha bg-superficie p-2"
               >
-                <div className="relative aspect-[16/9] w-full bg-rebaixo">
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-[var(--r-inner)] bg-rebaixo">
                   <Image
                     src={item.image}
                     alt={item.alt}
@@ -90,7 +90,7 @@ export function PortfolioTrajectorySection() {
                     className="object-cover"
                   />
                 </div>
-                <figcaption className="p-4">
+                <figcaption className="px-2.5 pt-3 pb-1.5">
                   <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="font-semibold text-marca">
                       {item.category}
@@ -116,9 +116,9 @@ export function PortfolioTrajectorySection() {
           {secondary.slice(2).map((item) => (
             <figure
               key={item.id}
-              className="overflow-hidden rounded-[var(--r-bloco)] border border-linha bg-superficie"
+              className="rounded-[var(--r-outer)] border border-linha bg-superficie p-2"
             >
-              <div className="relative aspect-[4/3] w-full bg-rebaixo">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[var(--r-inner)] bg-rebaixo">
                 <Image
                   src={item.image}
                   alt={item.alt}
@@ -127,7 +127,7 @@ export function PortfolioTrajectorySection() {
                   className="object-cover"
                 />
               </div>
-              <figcaption className="p-4">
+              <figcaption className="px-2.5 pt-3 pb-1.5">
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-semibold text-marca">
                     {item.category}

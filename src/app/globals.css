@@ -57,9 +57,11 @@
   --lh-titulo: 1.1;
   --medida: 64ch;
 
-  /* raios: um por família */
-  --r-controle: 8px;
-  --r-bloco: 12px;
+  /* raios concêntricos (R_outer = R_inner + padding) */
+  --r-outer: 20px;
+  --r-inner: 12px;
+  --r-controle: 10px;
+  --r-bloco: 16px;
 
   /* toque */
   --alvo: 44px;

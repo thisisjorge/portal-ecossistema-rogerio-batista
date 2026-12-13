@@ -57,7 +57,7 @@ export function HeroSection({
               <button
                 type="button"
                 onClick={onStartTriage}
-                className="inline-flex min-h-[48px] items-center gap-2 rounded-[var(--r-controle)] bg-acao px-6 text-base font-semibold text-acao-texto transition-colors duration-150 hover:bg-acao-forte cursor-pointer"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-[var(--r-controle)] bg-acao px-6 text-base font-semibold text-acao-texto touch-manipulation transition-[background-color,transform] duration-150 hover:bg-acao-forte active:scale-[0.97] cursor-pointer"
               >
                 {viewMode === "cliente"
                   ? "Solicitar atendimento técnico"
@@ -67,17 +67,17 @@ export function HeroSection({
 
               <a
                 href="#trajetoria"
-                className="inline-flex min-h-[44px] items-center text-sm font-semibold text-tinta underline decoration-linha-forte underline-offset-4 transition-colors duration-150 hover:decoration-marca"
+                className="inline-flex min-h-[44px] items-center text-sm font-semibold text-tinta underline decoration-linha-forte underline-offset-4 touch-manipulation transition-colors duration-150 hover:decoration-marca"
               >
                 Ver obras e trajetória
               </a>
             </div>
           </div>
 
-          {/* Coluna direita (5/12): Retrato oficial local do LinkedIn */}
+          {/* Coluna direita (5/12): Retrato oficial com raio concêntrico (20px outer / 8px pad / 12px inner) */}
           <div className="lg:col-span-5">
-            <figure className="overflow-hidden rounded-[var(--r-bloco)] border border-linha-forte bg-superficie">
-              <div className="relative aspect-[4/4] w-full bg-rebaixo">
+            <figure className="rounded-[var(--r-outer)] border border-linha-forte bg-superficie p-2">
+              <div className="relative aspect-[4/4] w-full overflow-hidden rounded-[var(--r-inner)] bg-rebaixo">
                 <Image
                   src="/images/rogerio-perfil.jpg"
                   alt="Retrato oficial do Eng. Rogério Batista de Jesus"
@@ -87,12 +87,12 @@ export function HeroSection({
                   className="object-cover object-top"
                 />
               </div>
-              <figcaption className="flex items-center justify-between gap-3 border-t border-linha px-4 py-3.5 text-xs">
-                <div>
-                  <span className="block font-display text-sm font-bold text-tinta">
+              <figcaption className="flex items-center justify-between gap-3 px-2.5 pt-3 pb-1.5 text-xs">
+                <div className="min-w-0">
+                  <span className="block truncate font-display text-sm font-bold text-tinta">
                     Rogério Batista de Jesus
                   </span>
-                  <span className="text-tinta-3">
+                  <span className="block truncate text-tinta-3">
                     Engenheiro Eletricista · Perito · @eng.rogeriobatista
                   </span>
                 </div>
@@ -100,7 +100,7 @@ export function HeroSection({
                   href={LINKEDIN_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex shrink-0 items-center gap-1 font-mono font-medium text-marca underline-offset-4 hover:underline"
+                  className="inline-flex min-h-[36px] shrink-0 items-center gap-1 font-mono font-medium text-marca underline-offset-4 hover:underline"
                 >
                   LinkedIn
                   <ArrowUpRight className="h-3.5 w-3.5" />
