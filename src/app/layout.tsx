@@ -24,14 +24,44 @@ const ibmPlexMono = IBM_Plex_Mono({
   weight: ["400", "500", "600"],
 });
 
+const SITE_URL = "https://portal-ecossistema-rogerio-batista.vercel.app";
+
 export const metadata: Metadata = {
-  title: "Eng. Rogério Batista de Jesus | Engenharia Elétrica, Perícias e Mobilidade",
+  metadataBase: new URL(SITE_URL),
+  title:
+    "Eng. Rogério Batista de Jesus | Engenharia Elétrica, Perícias e Mobilidade",
   description:
-    "Site oficial do Eng. Rogério Batista de Jesus. Engenharia elétrica, perícias técnicas, energia solar, automação e carregadores veiculares em Aracaju/SE, Nordeste e Brasil.",
+    "Engenharia elétrica, perícias técnicas, energia solar, automação e carregadores veiculares em Aracaju/SE, Nordeste e Brasil.",
   icons: {
     icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
     shortcut: [{ url: "/icon.svg", type: "image/svg+xml" }],
     apple: [{ url: "/icon.svg", type: "image/svg+xml" }],
+  },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: SITE_URL,
+    siteName: "Eng. Rogério Batista de Jesus",
+    title:
+      "Eng. Rogério Batista de Jesus | Engenharia Elétrica, Perícias e Mobilidade",
+    description:
+      "+15 anos em engenharia elétrica, perícias, energia solar e recarga veicular em Aracaju/SE e Nordeste. RJ Soluções, m&a solutions, TCharge e Eletroposto Padrão.",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Eng. Rogério Batista de Jesus — Engenharia Elétrica, Perícias, Energia Solar e Mobilidade Elétrica",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title:
+      "Eng. Rogério Batista de Jesus | Engenharia Elétrica, Perícias e Mobilidade",
+    description:
+      "+15 anos em engenharia elétrica, perícias, energia solar e recarga veicular em Aracaju/SE e Nordeste.",
+    images: ["/og-image.jpg"],
   },
 };
 
